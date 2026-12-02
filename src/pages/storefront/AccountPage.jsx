@@ -16,14 +16,14 @@ import { fetchCustomerOrders } from '../../services/customerApi.js';
 import { formatDateTime, formatRupiah, isValidIndonesianPhone } from '../../utils/formatters.js';
 
 const STATUS_BADGE = {
-  'Menunggu pembayaran': 'bg-amber-100 text-amber-800',
-  Dibayar: 'bg-emerald-100 text-emerald-800',
-  Diproses: 'bg-sky-100 text-sky-800',
-  Dikirim: 'bg-indigo-100 text-indigo-800',
-  Selesai: 'bg-emerald-700 text-white',
-  Gagal: 'bg-rose-100 text-rose-800',
-  Kedaluwarsa: 'bg-stone-200 text-stone-700',
-  Dibatalkan: 'bg-rose-100 text-rose-800',
+  'Menunggu pembayaran': 'bg-gm-ochre-soft text-gm-ochre',
+  Dibayar: 'bg-gm-forest-soft text-gm-forest',
+  Diproses: 'bg-gm-linen text-gm-ink',
+  Dikirim: 'bg-gm-forest-soft text-gm-forest border border-gm-forest/20',
+  Selesai: 'bg-gm-forest text-white',
+  Gagal: 'bg-gm-terracotta-soft text-gm-terracotta',
+  Kedaluwarsa: 'bg-gm-linen text-gm-ink-muted',
+  Dibatalkan: 'bg-gm-terracotta-soft text-gm-terracotta',
 };
 
 export default function AccountPage() {
@@ -131,43 +131,43 @@ export default function AccountPage() {
   if (checking || !customer) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <div className="h-40 animate-pulse rounded-2xl bg-stone-200/70" />
+        <div className="h-40 animate-pulse rounded-lg bg-gm-linen" />
       </div>
     );
   }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-lg border border-gm-border bg-gm-surface p-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-700 text-xl font-extrabold text-white">
+          <div className="flex h-13 w-13 items-center justify-center rounded-lg bg-gm-forest font-serif text-xl font-semibold text-white">
             {customer.name.charAt(0).toUpperCase()}
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">{customer.name}</h1>
-            <p className="text-sm text-slate-600">{customer.email}</p>
-            {customer.phone && <p className="text-xs text-slate-500">{customer.phone}</p>}
+            <h1 className="font-serif text-xl font-semibold text-gm-ink">{customer.name}</h1>
+            <p className="text-sm text-gm-ink-muted">{customer.email}</p>
+            {customer.phone && <p className="text-xs text-gm-ink-subtle">{customer.phone}</p>}
           </div>
         </div>
 
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition hover:bg-rose-100 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-gm-terracotta/30 bg-gm-terracotta-soft px-4 py-2 text-sm font-semibold text-gm-terracotta transition hover:bg-gm-terracotta hover:text-white cursor-pointer"
         >
           <LogOut className="h-4 w-4" />
           Keluar
         </button>
       </div>
 
-      <div className="mt-6 flex gap-2 border-b border-stone-200">
+      <div className="mt-6 flex gap-4 border-b border-gm-border">
         <button
           type="button"
           onClick={() => setActiveTab('orders')}
-          className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold transition cursor-pointer ${
+          className={`inline-flex items-center gap-2 border-b-2 px-2 py-3 text-sm font-semibold transition cursor-pointer ${
             activeTab === 'orders'
-              ? 'border-emerald-700 text-emerald-800'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'border-gm-forest text-gm-forest'
+              : 'border-transparent text-gm-ink-muted hover:text-gm-ink'
           }`}
         >
           <Package className="h-4 w-4" />
@@ -176,10 +176,10 @@ export default function AccountPage() {
         <button
           type="button"
           onClick={() => setActiveTab('profile')}
-          className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-bold transition cursor-pointer ${
+          className={`inline-flex items-center gap-2 border-b-2 px-2 py-3 text-sm font-semibold transition cursor-pointer ${
             activeTab === 'profile'
-              ? 'border-emerald-700 text-emerald-800'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'border-gm-forest text-gm-forest'
+              : 'border-transparent text-gm-ink-muted hover:text-gm-ink'
           }`}
         >
           <User className="h-4 w-4" />
@@ -193,8 +193,8 @@ export default function AccountPage() {
 
           {loadingOrders ? (
             <div className="space-y-3">
-              <div className="h-28 animate-pulse rounded-2xl bg-stone-200/70" />
-              <div className="h-28 animate-pulse rounded-2xl bg-stone-200/70" />
+              <div className="h-28 animate-pulse rounded-lg bg-gm-linen" />
+              <div className="h-28 animate-pulse rounded-lg bg-gm-linen" />
             </div>
           ) : orders.length === 0 ? (
             <EmptyState
@@ -204,7 +204,7 @@ export default function AccountPage() {
               action={
                 <Link
                   to="/catalog"
-                  className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+                  className="rounded-lg bg-gm-forest px-5 py-2.5 text-sm font-semibold text-white hover:bg-gm-forest-hover"
                 >
                   Mulai Belanja Buku
                 </Link>
@@ -214,52 +214,52 @@ export default function AccountPage() {
             orders.map((order) => (
               <div
                 key={order.id}
-                className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs transition hover:border-emerald-300"
+                className="rounded-lg border border-gm-border bg-gm-surface p-5 transition hover:border-gm-border-strong"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gm-border pb-3">
                   <div>
-                    <p className="text-sm font-extrabold text-slate-900">{order.order_code}</p>
-                    <p className="text-xs text-slate-500">{formatDateTime(order.created_at)}</p>
+                    <p className="font-mono text-sm font-semibold text-gm-ink">{order.order_code}</p>
+                    <p className="text-xs text-gm-ink-subtle">{formatDateTime(order.created_at)}</p>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
-                      STATUS_BADGE[order.status] || 'bg-stone-100 text-slate-700'
+                    className={`rounded-sm px-2.5 py-1 text-xs font-semibold ${
+                      STATUS_BADGE[order.status] || 'bg-gm-linen text-gm-ink'
                     }`}
                   >
                     {order.status}
                   </span>
                 </div>
 
-                <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                <ul className="mt-3 space-y-1.5 text-sm text-gm-ink-muted">
                   {order.items.map((item) => (
                     <li key={item.id} className="flex items-center justify-between gap-2">
-                      <span className="truncate">
+                      <span className="truncate text-gm-ink">
                         {item.product_name_snapshot}{' '}
-                        <span className="text-xs text-slate-500">&times; {item.quantity}</span>
+                        <span className="tabular-nums text-xs text-gm-ink-subtle">&times; {item.quantity}</span>
                       </span>
-                      <span className="shrink-0 font-semibold text-slate-900">
+                      <span className="tabular-nums shrink-0 font-semibold text-gm-ink">
                         {formatRupiah(item.line_total)}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-3">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gm-border pt-3">
                   <div className="text-sm">
-                    <span className="text-slate-500">Total: </span>
-                    <span className="font-extrabold text-emerald-800">
+                    <span className="text-gm-ink-subtle">Total: </span>
+                    <span className="tabular-nums font-bold text-gm-forest">
                       {formatRupiah(order.total_amount)}
                     </span>
                     {order.tracking_number && (
-                      <span className="ml-3 inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
-                        <Truck className="h-3.5 w-3.5" />
+                      <span className="ml-3 inline-flex items-center gap-1 rounded-sm bg-gm-linen px-2 py-0.5 font-mono text-xs font-medium text-gm-ink">
+                        <Truck className="h-3.5 w-3.5 text-gm-forest" />
                         Resi: {order.tracking_number}
                       </span>
                     )}
                   </div>
                   <Link
                     to={`/order/${encodeURIComponent(order.order_code)}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2 text-xs font-semibold text-gm-ink transition hover:border-gm-forest hover:text-gm-forest"
                   >
                     Lihat Detail &amp; Bayar
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -274,11 +274,13 @@ export default function AccountPage() {
       {activeTab === 'profile' && (
         <form
           onSubmit={handleSaveProfile}
-          className="mt-6 space-y-5 rounded-2xl border border-stone-200 bg-white p-6 shadow-xs"
+          className="mt-6 space-y-5 rounded-lg border border-gm-border bg-gm-surface p-6"
         >
           <div>
-            <h2 className="text-base font-extrabold text-slate-900">Informasi Profil &amp; Alamat Default</h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <h2 className="font-serif text-lg font-semibold text-gm-ink">
+              Informasi Profil &amp; Alamat Default
+            </h2>
+            <p className="mt-0.5 text-xs text-gm-ink-muted">
               Data ini akan otomatis mengisi formulir pengiriman saat Anda melakukan checkout.
             </p>
           </div>
@@ -289,20 +291,20 @@ export default function AccountPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="acc-name" className="block text-xs font-bold text-slate-700">
-                Nama Lengkap <span className="text-rose-600">*</span>
+              <label htmlFor="acc-name" className="block text-xs font-semibold text-gm-ink">
+                Nama Lengkap <span className="text-gm-terracotta">*</span>
               </label>
               <input
                 id="acc-name"
                 type="text"
                 value={profileForm.name}
                 onChange={(e) => setProfileForm((prev) => ({ ...prev, name: e.target.value }))}
-                className="mt-1.5 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="acc-phone" className="block text-xs font-bold text-slate-700">
+              <label htmlFor="acc-phone" className="block text-xs font-semibold text-gm-ink">
                 Nomor HP / WhatsApp
               </label>
               <input
@@ -311,14 +313,14 @@ export default function AccountPage() {
                 value={profileForm.phone}
                 onChange={(e) => setProfileForm((prev) => ({ ...prev, phone: e.target.value }))}
                 placeholder="081234567890"
-                className="mt-1.5 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label htmlFor="acc-city" className="block text-xs font-bold text-slate-700">
+              <label htmlFor="acc-city" className="block text-xs font-semibold text-gm-ink">
                 Kota / Kabupaten
               </label>
               <input
@@ -327,12 +329,12 @@ export default function AccountPage() {
                 value={profileForm.default_city}
                 onChange={(e) => setProfileForm((prev) => ({ ...prev, default_city: e.target.value }))}
                 placeholder="Contoh: Kota Depok, Jawa Barat"
-                className="mt-1.5 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="acc-postal" className="block text-xs font-bold text-slate-700">
+              <label htmlFor="acc-postal" className="block text-xs font-semibold text-gm-ink">
                 Kode Pos
               </label>
               <input
@@ -343,13 +345,13 @@ export default function AccountPage() {
                   setProfileForm((prev) => ({ ...prev, default_postal_code: e.target.value }))
                 }
                 placeholder="16426"
-                className="mt-1.5 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="acc-address" className="block text-xs font-bold text-slate-700">
+            <label htmlFor="acc-address" className="block text-xs font-semibold text-gm-ink">
               Alamat Pengiriman Default
             </label>
             <textarea
@@ -360,14 +362,14 @@ export default function AccountPage() {
                 setProfileForm((prev) => ({ ...prev, default_address: e.target.value }))
               }
               placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan..."
-              className="mt-1.5 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={savingProfile}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-gm-forest px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gm-forest-hover disabled:opacity-60 cursor-pointer"
           >
             <Save className="h-4 w-4" />
             {savingProfile ? 'Menyimpan...' : 'Simpan Perubahan'}

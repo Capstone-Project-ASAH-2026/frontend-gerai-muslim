@@ -95,14 +95,16 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+      <div className="rounded-lg border border-gm-border bg-gm-surface p-6 sm:p-8">
         <div className="mb-6 text-center">
-          <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-sm">
-            <BookOpen className="h-6 w-6" />
+          <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-lg bg-gm-forest text-white">
+            <BookOpen className="h-5 w-5" />
           </span>
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Daftar Akun Baru</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Simpan alamat pengiriman dan lacak semua pesanan buku Anda dengan mudah.
+          <h1 className="mt-4 font-serif text-2xl font-semibold text-gm-ink">
+            Daftar Akun Baru
+          </h1>
+          <p className="mt-1.5 text-sm leading-relaxed text-gm-ink-muted">
+            Buat akun untuk menyimpan alamat kirim dan melihat daftar pesanan Anda.
           </p>
         </div>
 
@@ -114,8 +116,8 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
-            <label htmlFor="reg-name" className="block text-xs font-bold text-slate-700">
-              Nama Lengkap <span className="text-rose-600">*</span>
+            <label htmlFor="reg-name" className="block text-xs font-semibold text-gm-ink">
+              Nama Lengkap <span className="text-gm-terracotta">*</span>
             </label>
             <input
               id="reg-name"
@@ -124,20 +126,20 @@ export default function RegisterPage() {
               value={form.name}
               onChange={(e) => handleChange('name', e.target.value)}
               placeholder="Contoh: Bunda Aisyah"
-              className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none ${
+              className={`mt-1.5 w-full rounded-lg border bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:outline-none ${
                 fieldErrors.name
-                  ? 'border-rose-400 bg-rose-50/40'
-                  : 'border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20'
+                  ? 'border-gm-terracotta bg-gm-terracotta-soft/40'
+                  : 'border-gm-border-strong focus:border-gm-forest focus:bg-gm-surface'
               }`}
             />
             {fieldErrors.name && (
-              <p className="mt-1 text-xs font-semibold text-rose-600">{fieldErrors.name}</p>
+              <p className="mt-1 text-xs font-semibold text-gm-terracotta">{fieldErrors.name}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="reg-email" className="block text-xs font-bold text-slate-700">
-              Alamat Email <span className="text-rose-600">*</span>
+            <label htmlFor="reg-email" className="block text-xs font-semibold text-gm-ink">
+              Alamat Email <span className="text-gm-terracotta">*</span>
             </label>
             <input
               id="reg-email"
@@ -146,19 +148,19 @@ export default function RegisterPage() {
               value={form.email}
               onChange={(e) => handleChange('email', e.target.value)}
               placeholder="nama@email.com"
-              className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none ${
+              className={`mt-1.5 w-full rounded-lg border bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:outline-none ${
                 fieldErrors.email
-                  ? 'border-rose-400 bg-rose-50/40'
-                  : 'border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20'
+                  ? 'border-gm-terracotta bg-gm-terracotta-soft/40'
+                  : 'border-gm-border-strong focus:border-gm-forest focus:bg-gm-surface'
               }`}
             />
             {fieldErrors.email && (
-              <p className="mt-1 text-xs font-semibold text-rose-600">{fieldErrors.email}</p>
+              <p className="mt-1 text-xs font-semibold text-gm-terracotta">{fieldErrors.email}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="reg-phone" className="block text-xs font-bold text-slate-700">
+            <label htmlFor="reg-phone" className="block text-xs font-semibold text-gm-ink">
               Nomor HP / WhatsApp (Opsional)
             </label>
             <input
@@ -168,20 +170,20 @@ export default function RegisterPage() {
               value={form.phone}
               onChange={(e) => handleChange('phone', e.target.value)}
               placeholder="Contoh: 081234567890"
-              className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none ${
+              className={`mt-1.5 w-full rounded-lg border bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:outline-none ${
                 fieldErrors.phone
-                  ? 'border-rose-400 bg-rose-50/40'
-                  : 'border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20'
+                  ? 'border-gm-terracotta bg-gm-terracotta-soft/40'
+                  : 'border-gm-border-strong focus:border-gm-forest focus:bg-gm-surface'
               }`}
             />
             {fieldErrors.phone && (
-              <p className="mt-1 text-xs font-semibold text-rose-600">{fieldErrors.phone}</p>
+              <p className="mt-1 text-xs font-semibold text-gm-terracotta">{fieldErrors.phone}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="reg-password" className="block text-xs font-bold text-slate-700">
-              Kata Sandi <span className="text-rose-600">*</span>
+            <label htmlFor="reg-password" className="block text-xs font-semibold text-gm-ink">
+              Kata Sandi <span className="text-gm-terracotta">*</span>
             </label>
             <div className="relative mt-1.5">
               <input
@@ -191,29 +193,29 @@ export default function RegisterPage() {
                 value={form.password}
                 onChange={(e) => handleChange('password', e.target.value)}
                 placeholder="Minimal 6 karakter"
-                className={`w-full rounded-xl border py-2.5 pl-3.5 pr-10 text-sm focus:outline-none ${
+                className={`w-full rounded-lg border bg-gm-paper py-2.5 pl-3.5 pr-10 text-sm text-gm-ink focus:outline-none ${
                   fieldErrors.password
-                    ? 'border-rose-400 bg-rose-50/40'
-                    : 'border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20'
+                    ? 'border-gm-terracotta bg-gm-terracotta-soft/40'
+                    : 'border-gm-border-strong focus:border-gm-forest focus:bg-gm-surface'
                 }`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gm-ink-subtle hover:text-gm-ink cursor-pointer"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
             {fieldErrors.password && (
-              <p className="mt-1 text-xs font-semibold text-rose-600">{fieldErrors.password}</p>
+              <p className="mt-1 text-xs font-semibold text-gm-terracotta">{fieldErrors.password}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="reg-confirm" className="block text-xs font-bold text-slate-700">
-              Konfirmasi Kata Sandi <span className="text-rose-600">*</span>
+            <label htmlFor="reg-confirm" className="block text-xs font-semibold text-gm-ink">
+              Konfirmasi Kata Sandi <span className="text-gm-terracotta">*</span>
             </label>
             <input
               id="reg-confirm"
@@ -222,33 +224,33 @@ export default function RegisterPage() {
               value={form.confirmPassword}
               onChange={(e) => handleChange('confirmPassword', e.target.value)}
               placeholder="Ulangi kata sandi"
-              className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none ${
+              className={`mt-1.5 w-full rounded-lg border bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:outline-none ${
                 fieldErrors.confirmPassword
-                  ? 'border-rose-400 bg-rose-50/40'
-                  : 'border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20'
+                  ? 'border-gm-terracotta bg-gm-terracotta-soft/40'
+                  : 'border-gm-border-strong focus:border-gm-forest focus:bg-gm-surface'
               }`}
             />
             {fieldErrors.confirmPassword && (
-              <p className="mt-1 text-xs font-semibold text-rose-600">{fieldErrors.confirmPassword}</p>
+              <p className="mt-1 text-xs font-semibold text-gm-terracotta">{fieldErrors.confirmPassword}</p>
             )}
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gm-forest px-5 py-3 text-sm font-semibold text-white transition hover:bg-gm-forest-hover disabled:opacity-60 cursor-pointer"
           >
             <UserPlus className="h-4 w-4" />
             {submitting ? 'Mendaftarkan...' : 'Daftar Akun'}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-stone-200 pt-5 text-center text-sm text-slate-600">
+        <div className="mt-6 border-t border-gm-border pt-5 text-center text-sm text-gm-ink-muted">
           Sudah punya akun?{' '}
           <Link
             to="/login"
             state={{ from: redirectTo }}
-            className="font-bold text-emerald-700 hover:text-emerald-800 hover:underline"
+            className="font-semibold text-gm-forest hover:underline"
           >
             Masuk di sini
           </Link>

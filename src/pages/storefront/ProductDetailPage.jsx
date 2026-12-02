@@ -49,12 +49,12 @@ export default function ProductDetailPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          <div className="aspect-square animate-pulse rounded-2xl bg-stone-200" />
-          <div className="space-y-4">
-            <div className="h-8 w-3/4 animate-pulse rounded-xl bg-stone-200" />
-            <div className="h-6 w-1/3 animate-pulse rounded-xl bg-stone-200" />
-            <div className="h-32 animate-pulse rounded-2xl bg-stone-200" />
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          <div className="aspect-[4/5] animate-pulse rounded-lg bg-gm-linen md:col-span-5" />
+          <div className="space-y-4 md:col-span-7">
+            <div className="h-8 w-3/4 animate-pulse rounded-lg bg-gm-linen" />
+            <div className="h-6 w-1/3 animate-pulse rounded-lg bg-gm-linen" />
+            <div className="h-32 animate-pulse rounded-lg bg-gm-linen" />
           </div>
         </div>
       </div>
@@ -66,11 +66,11 @@ export default function ProductDetailPage() {
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <EmptyState
           title="Produk tidak ditemukan"
-          description={errorMsg || 'Produk yang Anda cari mungkin sudah tidak tersedia.'}
+          description={errorMsg || 'Judul yang Anda cari mungkin sudah tidak tersedia.'}
           action={
             <Link
               to="/catalog"
-              className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+              className="rounded-lg bg-gm-forest px-5 py-2.5 text-sm font-semibold text-white hover:bg-gm-forest-hover"
             >
               Kembali ke Katalog
             </Link>
@@ -89,7 +89,7 @@ export default function ProductDetailPage() {
     const parsed = Number.parseInt(String(nextVal), 10);
     if (Number.isNaN(parsed) || parsed <= 0) {
       setQuantity(1);
-      setQtyError('Jumlah pembelian harus minimal 1');
+      setQtyError('Jumlah pembelian minimal 1');
       return;
     }
     if (parsed > maxStock) {
@@ -121,12 +121,12 @@ export default function ProductDetailPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-        <Link to="/" className="hover:text-emerald-700">
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-gm-ink-subtle">
+        <Link to="/" className="hover:text-gm-forest">
           Beranda
         </Link>
         <span>/</span>
-        <Link to="/catalog" className="hover:text-emerald-700">
+        <Link to="/catalog" className="hover:text-gm-forest">
           Katalog
         </Link>
         {product.category_name && (
@@ -134,124 +134,106 @@ export default function ProductDetailPage() {
             <span>/</span>
             <Link
               to={`/catalog?category=${encodeURIComponent(product.category_slug)}`}
-              className="hover:text-emerald-700"
+              className="hover:text-gm-forest"
             >
               {product.category_name}
             </Link>
           </>
         )}
         <span>/</span>
-        <span className="font-semibold text-slate-800">{product.name}</span>
+        <span className="font-medium text-gm-ink">{product.name}</span>
       </nav>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
-            <img
-              src={product.image_url || 'https://placehold.co/600x600/ecfdf5/065f46?text=Gerai+Muslim'}
-              alt={product.name}
-              className="aspect-square w-full object-cover"
-            />
+          <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-lg border border-gm-border bg-gm-linen p-6 sm:p-8">
+            {product.image_url ? (
+              <img
+                src={product.image_url}
+                alt={product.name}
+                className="max-h-full max-w-full rounded-xs object-contain shadow-[0_12px_28px_rgba(28,25,23,0.14)]"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center rounded-sm border border-gm-border bg-gm-paper text-sm text-gm-ink-subtle">
+                Sampul belum tersedia
+              </div>
+            )}
           </div>
         </div>
 
         <div className="lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             {product.is_preorder ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+              <span className="inline-flex items-center gap-1 rounded-sm bg-gm-ochre-soft px-2.5 py-1 text-xs font-semibold text-gm-ochre">
                 <Clock className="h-3.5 w-3.5" />
                 Pre-Order
               </span>
             ) : isOutOfStock ? (
-              <span className="rounded-full bg-slate-200 px-3 py-1 text-xs font-bold text-slate-700">
+              <span className="rounded-sm bg-gm-terracotta px-2.5 py-1 text-xs font-semibold text-white">
                 Stok Habis
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+              <span className="inline-flex items-center gap-1 rounded-sm bg-gm-forest-soft px-2.5 py-1 text-xs font-semibold text-gm-forest">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Ready Stock
               </span>
             )}
             {discountPct > 0 && (
-              <span className="rounded-full bg-rose-600 px-3 py-1 text-xs font-bold text-white">
-                Diskon {discountPct}%
+              <span className="rounded-sm bg-gm-terracotta-soft px-2.5 py-1 text-xs font-semibold text-gm-terracotta">
+                Hemat {discountPct}%
               </span>
             )}
           </div>
 
-          <h1 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">{product.name}</h1>
+          <h1 className="mt-3 font-serif text-2xl font-semibold leading-tight text-gm-ink sm:text-4xl">
+            {product.name}
+          </h1>
 
-          <div className="mt-4 flex items-baseline gap-3">
-            <span className="text-3xl font-extrabold text-emerald-800">
+          {product.publisher && (
+            <p className="mt-1.5 text-sm text-gm-ink-muted">
+              Penerbit <span className="font-semibold text-gm-ink">{product.publisher}</span>
+              {product.age_range ? ` · Usia ${product.age_range}` : ''}
+            </p>
+          )}
+
+          <div className="mt-5 flex items-baseline gap-3 border-b border-gm-border pb-5">
+            <span className="tabular-nums text-2xl font-bold text-gm-ink sm:text-3xl">
               {formatRupiah(effectivePrice)}
             </span>
             {discountPct > 0 && (
-              <span className="text-base text-slate-400 line-through">
+              <span className="tabular-nums text-base text-gm-ink-subtle line-through">
                 {formatRupiah(product.price)}
               </span>
             )}
           </div>
 
           {product.is_preorder && (
-            <div className="mt-4">
+            <div className="mt-5">
               <AlertBanner
                 type="warning"
-                title="Produk Pre-Order (PO)"
+                title="Program Pre-Order (PO)"
                 message={
                   product.preorder_estimate ||
-                  'Produk ini menggunakan skema Pre-Order. Estimasi pengiriman mengikuti jadwal penerbit.'
+                  'Judul ini menggunakan sistem Pre-Order. Estimasi kirim mengikuti jadwal resmi penerbit.'
                 }
               />
             </div>
           )}
 
-          {/* Tabel Spesifikasi Terstruktur */}
-          <div className="mt-6 rounded-2xl border border-stone-200 bg-white p-5">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
-              Spesifikasi Produk
-            </h2>
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
-              <div>
-                <dt className="text-xs text-slate-500">Rentang Usia</dt>
-                <dd className="font-semibold text-slate-900">{product.age_range || '-'}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-slate-500">Penerbit</dt>
-                <dd className="font-semibold text-slate-900">{product.publisher || '-'}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-slate-500">Format</dt>
-                <dd className="font-semibold text-slate-900">{product.book_format || '-'}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-slate-500">Kategori</dt>
-                <dd className="font-semibold text-slate-900">{product.category_name || '-'}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-slate-500">Berat</dt>
-                <dd className="font-semibold text-slate-900">{product.weight_gram || 300} gram</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-slate-500">SKU / Stok</dt>
-                <dd className="font-semibold text-slate-900">
-                  {product.sku} ({maxStock} tersedia)
-                </dd>
-              </div>
-            </dl>
-          </div>
-
           {/* Aksi Pembelian */}
-          <div className="mt-6 rounded-2xl border border-stone-200 bg-white p-5">
+          <div className="mt-6 rounded-lg border border-gm-border bg-gm-surface p-5">
             <div className="flex flex-wrap items-center gap-4">
               <div>
-                <span className="block text-xs font-semibold text-slate-500">Jumlah</span>
-                <div className="mt-1.5 inline-flex items-center rounded-xl border border-stone-300 bg-stone-50">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-gm-ink-subtle">
+                  Jumlah
+                </span>
+                <div className="mt-1.5 inline-flex items-center rounded-lg border border-gm-border-strong bg-gm-paper">
                   <button
                     type="button"
                     disabled={isOutOfStock || quantity <= 1}
                     onClick={() => handleQtyChange(quantity - 1)}
                     aria-label="Kurangi jumlah"
-                    className="p-2.5 text-slate-700 hover:bg-stone-200 disabled:opacity-40 cursor-pointer"
+                    className="p-2.5 text-gm-ink hover:bg-gm-linen disabled:opacity-40 cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -263,14 +245,14 @@ export default function ProductDetailPage() {
                     value={quantity}
                     onChange={(e) => handleQtyChange(e.target.value)}
                     aria-label="Jumlah pembelian"
-                    className="w-14 bg-transparent text-center text-sm font-bold text-slate-900 focus:outline-none"
+                    className="tabular-nums w-14 bg-transparent text-center text-sm font-bold text-gm-ink focus:outline-none"
                   />
                   <button
                     type="button"
                     disabled={isOutOfStock || quantity >= maxStock}
                     onClick={() => handleQtyChange(quantity + 1)}
                     aria-label="Tambah jumlah"
-                    className="p-2.5 text-slate-700 hover:bg-stone-200 disabled:opacity-40 cursor-pointer"
+                    className="p-2.5 text-gm-ink hover:bg-gm-linen disabled:opacity-40 cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -282,7 +264,7 @@ export default function ProductDetailPage() {
                   type="button"
                   disabled={isOutOfStock}
                   onClick={handleAddToCart}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-emerald-50 px-5 py-3 text-sm font-bold text-emerald-800 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-gm-forest bg-gm-surface px-5 py-3 text-sm font-semibold text-gm-forest transition hover:bg-gm-forest-soft disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                 >
                   <ShoppingBag className="h-4 w-4" />
                   Tambah ke Keranjang
@@ -291,39 +273,77 @@ export default function ProductDetailPage() {
                   type="button"
                   disabled={isOutOfStock}
                   onClick={handleBuyNow}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-stone-300 cursor-pointer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-gm-forest px-5 py-3 text-sm font-semibold text-white transition hover:bg-gm-forest-hover disabled:cursor-not-allowed disabled:bg-gm-border cursor-pointer"
                 >
-                  Beli Sekarang
+                  Beli Langsung
                 </button>
               </div>
             </div>
 
-            {qtyError && <p className="mt-2.5 text-xs font-semibold text-rose-600">{qtyError}</p>}
+            {qtyError && <p className="mt-2.5 text-xs font-semibold text-gm-terracotta">{qtyError}</p>}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-stone-200 bg-white p-5">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
-              Deskripsi Produk
+          {/* Deskripsi Buku */}
+          <div className="mt-7 border-t border-gm-border pt-6">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
+              Tentang Buku / Produk Ini
             </h2>
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+            <p className="mt-3 max-w-[65ch] whitespace-pre-line text-[15px] leading-relaxed text-gm-ink-muted">
               {product.description}
             </p>
+          </div>
+
+          {/* Spesifikasi Cetak */}
+          <div className="mt-7 border-t border-gm-border pt-6">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
+              Spesifikasi
+            </h2>
+            <dl className="mt-3 grid grid-cols-2 divide-y divide-gm-border border-b border-t border-gm-border text-sm sm:grid-cols-3">
+              <div className="py-3 pr-4">
+                <dt className="text-xs text-gm-ink-subtle">Rentang Usia</dt>
+                <dd className="mt-0.5 font-semibold text-gm-ink">{product.age_range || '-'}</dd>
+              </div>
+              <div className="py-3 pr-4">
+                <dt className="text-xs text-gm-ink-subtle">Penerbit</dt>
+                <dd className="mt-0.5 font-semibold text-gm-ink">{product.publisher || '-'}</dd>
+              </div>
+              <div className="py-3 pr-4">
+                <dt className="text-xs text-gm-ink-subtle">Format</dt>
+                <dd className="mt-0.5 font-semibold text-gm-ink">{product.book_format || '-'}</dd>
+              </div>
+              <div className="py-3 pr-4">
+                <dt className="text-xs text-gm-ink-subtle">Kategori</dt>
+                <dd className="mt-0.5 font-semibold text-gm-ink">{product.category_name || '-'}</dd>
+              </div>
+              <div className="py-3 pr-4">
+                <dt className="text-xs text-gm-ink-subtle">Berat</dt>
+                <dd className="tabular-nums mt-0.5 font-semibold text-gm-ink">
+                  {product.weight_gram || 300} gram
+                </dd>
+              </div>
+              <div className="py-3 pr-4">
+                <dt className="text-xs text-gm-ink-subtle">Kode SKU / Stok</dt>
+                <dd className="mt-0.5 font-mono text-xs font-medium text-gm-ink">
+                  {product.sku} ({maxStock})
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
 
       {Array.isArray(product.related_products) && product.related_products.length > 0 && (
-        <section className="mt-14" aria-labelledby="related-heading">
+        <section className="mt-16 border-t border-gm-border pt-12" aria-labelledby="related-heading">
           <div className="flex items-center justify-between">
-            <h2 id="related-heading" className="text-xl font-extrabold text-slate-900">
-              Produk Terkait Lainnya
+            <h2 id="related-heading" className="font-serif text-2xl font-semibold text-gm-ink">
+              Bacaan Serupa di Rak Ini
             </h2>
-            <Link to="/catalog" className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700">
+            <Link to="/catalog" className="inline-flex items-center gap-1 text-sm font-semibold text-gm-forest hover:underline">
               <ArrowLeft className="h-4 w-4" />
               Kembali ke Katalog
             </Link>
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
             {product.related_products.map((rel) => (
               <ProductCard key={rel.id} product={rel} />
             ))}

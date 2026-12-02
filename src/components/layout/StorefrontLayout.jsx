@@ -9,7 +9,7 @@ export default function StorefrontLayout() {
   const { toast, dismissToast } = useCart();
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-gm-paper text-gm-ink">
       <Navbar />
       <main className="flex-1">
         <Outlet />
@@ -24,20 +24,20 @@ export default function StorefrontLayout() {
           aria-live="polite"
         >
           <div
-            className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${
+            className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-sm font-medium shadow-lg ${
               toast.type === 'error'
-                ? 'border-rose-200 bg-rose-50 text-rose-900'
+                ? 'border-gm-terracotta/30 bg-gm-terracotta-soft text-gm-terracotta'
                 : toast.type === 'info'
-                ? 'border-sky-200 bg-sky-50 text-sky-900'
-                : 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                ? 'border-gm-ochre/30 bg-gm-ochre-soft text-gm-ink'
+                : 'border-gm-forest/25 bg-gm-forest-soft text-gm-forest'
             }`}
           >
             {toast.type === 'error' ? (
-              <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-gm-terracotta" />
             ) : toast.type === 'info' ? (
-              <Info className="h-4 w-4 shrink-0 text-sky-600" />
+              <Info className="h-4 w-4 shrink-0 text-gm-ochre" />
             ) : (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-gm-forest" />
             )}
             <span className="flex-1">{toast.message}</span>
             <button

@@ -3,68 +3,79 @@ import { BookOpen, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-stone-200 bg-slate-950 text-slate-300">
+    <footer className="mt-16 border-t border-gm-border bg-gm-linen text-gm-ink-muted">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          <div>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
-                <BookOpen className="h-5 w-5" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gm-forest text-white">
+                <BookOpen className="h-4.5 w-4.5" />
               </span>
-              <span className="text-lg font-extrabold text-white">Gerai Muslim</span>
+              <div>
+                <span className="block font-serif text-lg font-semibold text-gm-ink">
+                  Gerai Muslim
+                </span>
+                <span className="block text-[11px] font-medium text-gm-ink-subtle">
+                  Toko Buku Anak Islami · Beji, Depok
+                </span>
+              </div>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              Ritel dan keagenan buku Islami anak, board book, buku parenting, komik remaja, dan
-              mainan edukasi dari 20+ penerbit pilihan dengan pengiriman ke seluruh Indonesia.
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-gm-ink-muted">
+              Menyediakan board book balita, buku akidah dan adab anak, komik remaja, buku parenting,
+              serta mainan edukasi dari 20+ penerbit resmi dengan pengiriman ke seluruh Indonesia.
             </p>
           </div>
 
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">Navigasi Cepat</h3>
-            <ul className="mt-3 space-y-2 text-sm">
+          <div className="md:col-span-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
+              Jelajahi Rak
+            </h3>
+            <ul className="mt-3.5 space-y-2.5 text-sm">
               <li>
-                <Link to="/catalog" className="hover:text-emerald-400 transition">
-                  Semua Katalog Produk
+                <Link to="/catalog" className="text-gm-ink hover:text-gm-forest transition">
+                  Semua Katalog
                 </Link>
               </li>
               <li>
-                <Link to="/catalog?status=preorder" className="hover:text-emerald-400 transition">
-                  Program Pre-Order (PO)
+                <Link to="/catalog?status=preorder" className="text-gm-ink hover:text-gm-forest transition">
+                  Program Pre-Order
                 </Link>
               </li>
               <li>
-                <Link to="/catalog?status=sale" className="hover:text-emerald-400 transition">
-                  Produk Diskon &amp; Promo
+                <Link to="/catalog?status=sale" className="text-gm-ink hover:text-gm-forest transition">
+                  Buku Diskon &amp; Promo
                 </Link>
               </li>
               <li>
-                <Link to="/track-order" className="hover:text-emerald-400 transition">
-                  Lacak Status Pesanan &amp; Resi
+                <Link to="/track-order" className="text-gm-ink hover:text-gm-forest transition">
+                  Lacak Pesanan &amp; Resi
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">Toko &amp; Kontak</h3>
-            <ul className="mt-3 space-y-2.5 text-sm text-slate-400">
+          <div className="md:col-span-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
+              Toko Fisik &amp; Kontak
+            </h3>
+            <ul className="mt-3.5 space-y-2.5 text-sm text-gm-ink-muted">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gm-forest" />
                 <span>Jl. Curugan No. 90, Tanah Baru, Kec. Beji, Kota Depok, Jawa Barat 16426</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-emerald-400" />
+                <Phone className="h-4 w-4 shrink-0 text-gm-forest" />
                 <a
                   href="https://wa.me/628985000372"
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-emerald-400 transition"
+                  className="text-gm-ink hover:text-gm-forest transition"
                 >
-                  WhatsApp Admin: 0898-5000-372
+                  WhatsApp Toko: 0898-5000-372
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
+                <Mail className="h-4 w-4 shrink-0 text-gm-forest" />
                 <span>gerai.muslim1@gmail.com</span>
               </li>
             </ul>
@@ -73,7 +84,7 @@ export default function Footer() {
                 href="https://shopee.co.id/gerai.muslim"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-slate-800 px-2.5 py-1 hover:border-emerald-500 hover:text-white transition"
+                className="rounded-sm border border-gm-border-strong bg-gm-paper px-2.5 py-1 font-medium text-gm-ink hover:border-gm-forest hover:text-gm-forest transition"
               >
                 Shopee
               </a>
@@ -81,7 +92,7 @@ export default function Footer() {
                 href="https://www.tokopedia.com/germus/"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-slate-800 px-2.5 py-1 hover:border-emerald-500 hover:text-white transition"
+                className="rounded-sm border border-gm-border-strong bg-gm-paper px-2.5 py-1 font-medium text-gm-ink hover:border-gm-forest hover:text-gm-forest transition"
               >
                 Tokopedia
               </a>
@@ -89,7 +100,7 @@ export default function Footer() {
                 href="https://www.tiktok.com/@geraimuslimdepok"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-slate-800 px-2.5 py-1 hover:border-emerald-500 hover:text-white transition"
+                className="rounded-sm border border-gm-border-strong bg-gm-paper px-2.5 py-1 font-medium text-gm-ink hover:border-gm-forest hover:text-gm-forest transition"
               >
                 TikTok
               </a>
@@ -97,8 +108,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
-          &copy; {new Date().getFullYear()} Gerai Muslim Depok — Prototype Platform E-Commerce Mandiri Tim LUMIQ (A26-CS237).
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-gm-border pt-6 text-xs text-gm-ink-subtle sm:flex-row">
+          <span>&copy; {new Date().getFullYear()} Gerai Muslim Depok. Seluruh hak cipta dilindungi.</span>
+          <span>Jl. Curugan No. 90, Beji, Kota Depok</span>
         </div>
       </div>
     </footer>

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, ExternalLink, MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { BookOpen, ExternalLink, MessageSquareText, Send, X } from 'lucide-react';
 import { sendAssistantMessage } from '../../services/api.js';
 import { formatRupiah } from '../../utils/formatters.js';
 
 const MAX_LEN = 500;
 
 const QUICK_PROMPTS = [
-  'Rekomendasi buku adab untuk anak usia 4-6 tahun',
+  'Rekomendasi buku adab untuk anak usia 4–6 tahun',
   'Ada buku Sirah Nabawiyah yang sedang Pre-Order?',
   'Mainan edukasi untuk balita dan anak TK',
 ];
@@ -15,7 +15,7 @@ const QUICK_PROMPTS = [
 const INITIAL_MESSAGE = {
   id: 'welcome',
   role: 'assistant',
-  text: 'Assalamualaikum! Saya Asisten Belanja Gerai Muslim. Tanyakan rekomendasi buku sesuai usia anak, harga, stok, atau informasi Pre-Order berdasarkan katalog produk kami.',
+  text: 'Assalamualaikum! Mau cari buku untuk anak usia berapa, atau lagi mencari judul tertentu? Saya bantu cekkan dari rak toko kami.',
   sources: [],
   isFallback: false,
 };
@@ -41,7 +41,7 @@ export default function AssistantWidget() {
       return;
     }
     if (question.length > MAX_LEN) {
-      setInputError(`Pertanyaan terlalu panjang (maksimal ${MAX_LEN} karakter).`);
+      setInputError(`Pertanyaan maksimal ${MAX_LEN} karakter.`);
       return;
     }
 
@@ -72,7 +72,7 @@ export default function AssistantWidget() {
           role: 'assistant',
           text:
             error.message ||
-            'Maaf, asisten belanja sedang tidak tersedia sementara. Silakan cari langsung di katalog atau hubungi admin WhatsApp.',
+            'Maaf, layanan tanya kurator sedang tidak tersedia. Anda bisa melihat daftar katalog langsung atau chat WhatsApp admin toko.',
           sources: [],
           isFallback: true,
         },
@@ -91,59 +91,59 @@ export default function AssistantWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-40">
       {open ? (
-        <div className="flex h-[32rem] max-h-[82vh] w-[22rem] max-w-[92vw] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-emerald-800 px-4 py-3 text-white">
+        <div className="flex h-[32rem] max-h-[82vh] w-[22rem] max-w-[92vw] flex-col overflow-hidden rounded-xl border border-gm-border bg-gm-paper shadow-2xl">
+          <div className="flex items-center justify-between bg-gm-forest px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-700">
-                <Bot className="h-4 w-4 text-amber-300" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10">
+                <BookOpen className="h-4 w-4 text-gm-paper" />
               </span>
               <div className="leading-tight">
-                <p className="text-sm font-extrabold">Asisten Belanja AI</p>
-                <p className="text-[11px] text-emerald-100">Berbasis Katalog Gerai Muslim</p>
+                <p className="text-sm font-semibold">Kurator Buku Gerai Muslim</p>
+                <p className="text-[11px] text-white/75">Bantu pilih bacaan sesuai usia anak</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Tutup asisten belanja"
-              className="rounded-lg p-1 text-emerald-100 hover:bg-emerald-700 cursor-pointer"
+              aria-label="Tutup panel kurator buku"
+              className="rounded-lg p-1 text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-stone-50 p-3.5 text-xs">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-gm-paper p-3.5 text-xs">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
+                  className={`max-w-[88%] rounded-xl px-3.5 py-2.5 leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-emerald-700 text-white'
+                      ? 'bg-gm-forest text-white'
                       : msg.isFallback
-                      ? 'border border-amber-200 bg-amber-50 text-amber-950'
-                      : 'border border-stone-200 bg-white text-slate-800'
+                      ? 'border border-gm-ochre/30 bg-gm-ochre-soft text-gm-ink'
+                      : 'border border-gm-border bg-gm-surface text-gm-ink'
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.text}</p>
 
                   {msg.sources && msg.sources.length > 0 && (
-                    <div className="mt-2.5 space-y-1.5 border-t border-stone-200 pt-2">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                        Referensi Produk
+                    <div className="mt-2.5 space-y-1.5 border-t border-gm-border pt-2">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-gm-ink-subtle">
+                        Buku Terkait di Katalog
                       </p>
                       {msg.sources.map((src, idx) => (
                         <Link
                           key={src.id || idx}
                           to={src.slug ? `/product/${src.slug}` : '/catalog'}
                           onClick={() => setOpen(false)}
-                          className="block rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1.5 hover:bg-emerald-100"
+                          className="block rounded-lg border border-gm-border bg-gm-linen/70 px-2.5 py-1.5 hover:border-gm-forest"
                         >
-                          <p className="font-bold text-emerald-900 line-clamp-1">{src.name}</p>
+                          <p className="line-clamp-1 font-semibold text-gm-ink">{src.name}</p>
                           {src.price && (
-                            <p className="text-[11px] font-semibold text-emerald-700">
+                            <p className="tabular-nums text-[11px] font-medium text-gm-forest">
                               {formatRupiah(src.price)} {src.is_preorder ? '· Pre-Order' : ''}
                             </p>
                           )}
@@ -157,7 +157,7 @@ export default function AssistantWidget() {
                       <Link
                         to="/catalog"
                         onClick={() => setOpen(false)}
-                        className="rounded-lg bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white"
+                        className="rounded-lg bg-gm-forest px-2.5 py-1 text-[11px] font-semibold text-white"
                       >
                         Buka Katalog
                       </Link>
@@ -165,9 +165,9 @@ export default function AssistantWidget() {
                         href="https://wa.me/628985000372"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-bold text-amber-900"
+                        className="inline-flex items-center gap-1 rounded-lg border border-gm-border-strong bg-gm-surface px-2.5 py-1 text-[11px] font-semibold text-gm-ink"
                       >
-                        WhatsApp Admin
+                        WhatsApp Toko
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     </div>
@@ -178,23 +178,23 @@ export default function AssistantWidget() {
 
             {sending && (
               <div className="flex justify-start">
-                <div className="rounded-2xl border border-stone-200 bg-white px-3.5 py-2 text-xs text-slate-500">
-                  Mencari jawaban di katalog Gerai Muslim...
+                <div className="rounded-xl border border-gm-border bg-gm-surface px-3.5 py-2 text-xs text-gm-ink-subtle">
+                  Sedang mengecek rak katalog...
                 </div>
               </div>
             )}
 
             {messages.length === 1 && !sending && (
-              <div className="pt-1 space-y-1.5">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  Contoh Pertanyaan Cepat
+              <div className="space-y-1.5 pt-1">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-gm-ink-subtle">
+                  Pertanyaan Populer
                 </p>
                 {QUICK_PROMPTS.map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
                     onClick={() => sendQuestion(prompt)}
-                    className="block w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-left text-xs font-medium text-emerald-900 transition hover:bg-emerald-50 cursor-pointer"
+                    className="block w-full rounded-lg border border-gm-border bg-gm-surface px-3 py-2 text-left text-xs font-medium text-gm-ink transition hover:border-gm-forest hover:bg-gm-linen/60 cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -205,8 +205,8 @@ export default function AssistantWidget() {
             <div ref={bottomRef} />
           </div>
 
-          <form onSubmit={handleSubmit} className="border-t border-stone-200 bg-white p-3">
-            {inputError && <p className="mb-1.5 text-[11px] font-semibold text-rose-600">{inputError}</p>}
+          <form onSubmit={handleSubmit} className="border-t border-gm-border bg-gm-surface p-3">
+            {inputError && <p className="mb-1.5 text-[11px] font-semibold text-gm-terracotta">{inputError}</p>}
             <div className="flex items-center gap-2">
               <input
                 type="text"
@@ -215,21 +215,21 @@ export default function AssistantWidget() {
                   setInput(e.target.value);
                   setInputError('');
                 }}
-                placeholder="Tanya buku, usia anak, harga, PO..."
-                className="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-xs focus:border-emerald-600 focus:outline-none"
+                placeholder="Tanya usia anak, judul, atau stok..."
+                className="flex-1 rounded-lg border border-gm-border-strong bg-gm-paper px-3 py-2 text-xs text-gm-ink placeholder:text-gm-ink-subtle focus:border-gm-forest focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={sending}
                 aria-label="Kirim pertanyaan"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 cursor-pointer"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gm-forest text-white hover:bg-gm-forest-hover disabled:opacity-50 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
               </button>
             </div>
-            <div className="mt-1 flex justify-between text-[10px] text-slate-400">
-              <span>Jawaban hanya dari katalog resmi</span>
-              <span>
+            <div className="mt-1.5 flex justify-between text-[10px] text-gm-ink-subtle">
+              <span>Referensi dari stok resmi toko</span>
+              <span className="tabular-nums">
                 {input.length}/{MAX_LEN}
               </span>
             </div>
@@ -239,12 +239,11 @@ export default function AssistantWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-800 active:scale-95 cursor-pointer"
-          aria-label="Buka Asisten Belanja AI"
+          className="inline-flex items-center gap-2 rounded-full bg-gm-forest px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-gm-forest-hover active:scale-95 cursor-pointer"
+          aria-label="Buka Kurator Buku Gerai Muslim"
         >
-          <MessageCircle className="h-5 w-5" />
-          <span>Tanya Asisten</span>
-          <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+          <MessageSquareText className="h-4.5 w-4.5" />
+          <span>Tanya Kurator Buku</span>
         </button>
       )}
     </div>

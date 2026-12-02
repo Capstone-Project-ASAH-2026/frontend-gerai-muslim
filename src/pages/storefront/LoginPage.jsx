@@ -49,14 +49,16 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+      <div className="rounded-lg border border-gm-border bg-gm-surface p-6 sm:p-8">
         <div className="mb-6 text-center">
-          <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-sm">
-            <BookOpen className="h-6 w-6" />
+          <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-lg bg-gm-forest text-white">
+            <BookOpen className="h-5 w-5" />
           </span>
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Masuk ke Akun Anda</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Pantau riwayat pesanan dan nikmati checkout lebih cepat di Gerai Muslim.
+          <h1 className="mt-4 font-serif text-2xl font-semibold text-gm-ink">
+            Masuk ke Akun Anda
+          </h1>
+          <p className="mt-1.5 text-sm leading-relaxed text-gm-ink-muted">
+            Lihat riwayat pesanan Anda dan isi alamat pengiriman otomatis saat belanja berikutnya.
           </p>
         </div>
 
@@ -68,7 +70,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
-            <label htmlFor="login-email" className="block text-xs font-bold text-slate-700">
+            <label htmlFor="login-email" className="block text-xs font-semibold text-gm-ink">
               Alamat Email
             </label>
             <input
@@ -78,12 +80,12 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@email.com"
-              className="mt-1.5 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="login-password" className="block text-xs font-bold text-slate-700">
+            <label htmlFor="login-password" className="block text-xs font-semibold text-gm-ink">
               Kata Sandi
             </label>
             <div className="relative mt-1.5">
@@ -94,13 +96,13 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Masukkan kata sandi"
-                className="w-full rounded-xl border border-stone-300 py-2.5 pl-3.5 pr-10 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                className="w-full rounded-lg border border-gm-border-strong bg-gm-paper py-2.5 pl-3.5 pr-10 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gm-ink-subtle hover:text-gm-ink cursor-pointer"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -110,19 +112,19 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gm-forest px-5 py-3 text-sm font-semibold text-white transition hover:bg-gm-forest-hover disabled:opacity-60 cursor-pointer"
           >
             <LogIn className="h-4 w-4" />
             {submitting ? 'Memproses...' : 'Masuk'}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-stone-200 pt-5 text-center text-sm text-slate-600">
+        <div className="mt-6 border-t border-gm-border pt-5 text-center text-sm text-gm-ink-muted">
           Belum punya akun?{' '}
           <Link
             to="/register"
             state={{ from: redirectTo }}
-            className="font-bold text-emerald-700 hover:text-emerald-800 hover:underline"
+            className="font-semibold text-gm-forest hover:underline"
           >
             Daftar sekarang
           </Link>

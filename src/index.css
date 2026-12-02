@@ -1,12 +1,64 @@
 @import "tailwindcss";
 
+:root {
+  --gm-paper: #FAF8F4;
+  --gm-linen: #F2EDE4;
+  --gm-surface: #FFFFFF;
+  --gm-border: #E5DFD5;
+  --gm-border-strong: #CFC7B9;
+
+  --gm-ink: #1C1917;
+  --gm-ink-muted: #57534E;
+  --gm-ink-subtle: #78716C;
+
+  --gm-forest: #1B4332;
+  --gm-forest-hover: #143326;
+  --gm-forest-soft: #EBF2EE;
+
+  --gm-ochre: #9A6B22;
+  --gm-ochre-soft: #F8F1E3;
+
+  --gm-terracotta: #9F3A2B;
+  --gm-terracotta-soft: #FAECE9;
+}
+
 @theme {
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-gm-paper: var(--gm-paper);
+  --color-gm-linen: var(--gm-linen);
+  --color-gm-surface: var(--gm-surface);
+  --color-gm-border: var(--gm-border);
+  --color-gm-border-strong: var(--gm-border-strong);
+  --color-gm-ink: var(--gm-ink);
+  --color-gm-ink-muted: var(--gm-ink-muted);
+  --color-gm-ink-subtle: var(--gm-ink-subtle);
+  --color-gm-forest: var(--gm-forest);
+  --color-gm-forest-hover: var(--gm-forest-hover);
+  --color-gm-forest-soft: var(--gm-forest-soft);
+  --color-gm-ochre: var(--gm-ochre);
+  --color-gm-ochre-soft: var(--gm-ochre-soft);
+  --color-gm-terracotta: var(--gm-terracotta);
+  --color-gm-terracotta-soft: var(--gm-terracotta-soft);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    background-color: var(--gm-paper);
+    color: var(--gm-ink);
     scroll-behavior: smooth;
   }
+
+  body {
+    background-color: var(--gm-paper);
+    color: var(--gm-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

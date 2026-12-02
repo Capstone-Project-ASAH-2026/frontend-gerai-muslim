@@ -38,7 +38,7 @@ export default function CatalogPage() {
   }, [q, minPrice, maxPrice]);
 
   useEffect(() => {
-    document.title = 'Katalog Produk — Gerai Muslim';
+    document.title = 'Katalog Buku & Edukasi — Gerai Muslim';
     let mounted = true;
     Promise.all([fetchCategories(), fetchProductFilters()])
       .then(([cats, filterMeta]) => {
@@ -117,14 +117,14 @@ export default function CatalogPage() {
   const filterContent = (
     <div className="space-y-5">
       <div>
-        <label htmlFor="filter-category" className="block text-xs font-bold uppercase tracking-wider text-slate-600">
+        <label htmlFor="filter-category" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
           Kategori
         </label>
         <select
           id="filter-category"
           value={category}
           onChange={(e) => updateParam({ category: e.target.value })}
-          className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-surface px-3 py-2 text-sm text-gm-ink focus:border-gm-forest focus:outline-none"
         >
           <option value="">Semua Kategori</option>
           {categories.map((cat) => (
@@ -136,14 +136,14 @@ export default function CatalogPage() {
       </div>
 
       <div>
-        <label htmlFor="filter-age" className="block text-xs font-bold uppercase tracking-wider text-slate-600">
-          Rentang Usia Anak
+        <label htmlFor="filter-age" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
+          Usia Anak
         </label>
         <select
           id="filter-age"
           value={age}
           onChange={(e) => updateParam({ age: e.target.value })}
-          className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-surface px-3 py-2 text-sm text-gm-ink focus:border-gm-forest focus:outline-none"
         >
           <option value="">Semua Usia</option>
           {AGE_RANGES.map((item) => (
@@ -155,14 +155,14 @@ export default function CatalogPage() {
       </div>
 
       <div>
-        <label htmlFor="filter-publisher" className="block text-xs font-bold uppercase tracking-wider text-slate-600">
+        <label htmlFor="filter-publisher" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
           Penerbit
         </label>
         <select
           id="filter-publisher"
           value={publisher}
           onChange={(e) => updateParam({ publisher: e.target.value })}
-          className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-surface px-3 py-2 text-sm text-gm-ink focus:border-gm-forest focus:outline-none"
         >
           <option value="">Semua Penerbit</option>
           {publishers.map((pub) => (
@@ -174,7 +174,7 @@ export default function CatalogPage() {
       </div>
 
       <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Status Produk</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">Status Ketersediaan</p>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {[
             { value: '', label: 'Semua' },
@@ -188,8 +188,8 @@ export default function CatalogPage() {
               onClick={() => updateParam({ status: opt.value })}
               className={`rounded-lg border px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
                 status === opt.value
-                  ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                  : 'border-stone-200 bg-white text-slate-700 hover:bg-stone-50'
+                  ? 'border-gm-forest bg-gm-forest text-white'
+                  : 'border-gm-border bg-gm-surface text-gm-ink-muted hover:border-gm-border-strong hover:text-gm-ink'
               }`}
             >
               {opt.label}
@@ -199,7 +199,7 @@ export default function CatalogPage() {
       </div>
 
       <form onSubmit={handlePriceApply} className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Rentang Harga (Rp)</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">Rentang Harga (Rp)</p>
         <div className="grid grid-cols-2 gap-2">
           <input
             type="number"
@@ -207,7 +207,7 @@ export default function CatalogPage() {
             value={minInput}
             onChange={(e) => setMinInput(e.target.value)}
             placeholder="Min"
-            className="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:border-emerald-600 focus:outline-none"
+            className="w-full rounded-lg border border-gm-border-strong bg-gm-surface px-3 py-2 text-xs text-gm-ink focus:border-gm-forest focus:outline-none"
           />
           <input
             type="number"
@@ -215,12 +215,12 @@ export default function CatalogPage() {
             value={maxInput}
             onChange={(e) => setMaxInput(e.target.value)}
             placeholder="Maks"
-            className="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:border-emerald-600 focus:outline-none"
+            className="w-full rounded-lg border border-gm-border-strong bg-gm-surface px-3 py-2 text-xs text-gm-ink focus:border-gm-forest focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="w-full rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800 cursor-pointer"
+          className="w-full rounded-lg bg-gm-ink px-3 py-2 text-xs font-semibold text-white transition hover:bg-gm-forest cursor-pointer"
         >
           Terapkan Harga
         </button>
@@ -230,10 +230,10 @@ export default function CatalogPage() {
         <button
           type="button"
           onClick={resetFilters}
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-stone-100 cursor-pointer"
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-gm-border-strong bg-gm-surface px-3 py-2 text-xs font-semibold text-gm-ink hover:bg-gm-linen cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          Reset Semua Filter
+          Reset Filter
         </button>
       )}
     </div>
@@ -241,31 +241,31 @@ export default function CatalogPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 border-b border-stone-200 pb-6 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-4 border-b border-gm-border pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Katalog Produk</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="font-serif text-2xl font-semibold text-gm-ink sm:text-3xl">Katalog Buku &amp; Edukasi</h1>
+          <p className="mt-1 text-sm text-gm-ink-muted">
             {loading
-              ? 'Memuat katalog...'
-              : `Menampilkan ${products.length} dari ${meta.total} produk tersedia`}
+              ? 'Memuat daftar buku...'
+              : `Menampilkan ${products.length} dari ${meta.total} judul tersedia`}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <form onSubmit={handleSearchSubmit} className="flex flex-1 sm:flex-initial">
             <div className="relative flex-1 sm:w-64">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gm-ink-subtle" />
               <input
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Cari buku atau mainan..."
-                className="w-full rounded-l-xl border border-stone-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-emerald-600 focus:outline-none"
+                placeholder="Cari judul atau penerbit..."
+                className="w-full rounded-l-lg border border-gm-border-strong bg-gm-surface py-2 pl-9 pr-3 text-sm text-gm-ink focus:border-gm-forest focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="rounded-r-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800 cursor-pointer"
+              className="rounded-r-lg bg-gm-forest px-4 py-2 text-sm font-semibold text-white hover:bg-gm-forest-hover cursor-pointer"
             >
               Cari
             </button>
@@ -275,31 +275,60 @@ export default function CatalogPage() {
             aria-label="Urutkan produk"
             value={sort}
             onChange={(e) => updateParam({ sort: e.target.value })}
-            className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium focus:border-emerald-600 focus:outline-none"
+            className="rounded-lg border border-gm-border-strong bg-gm-surface px-3 py-2 text-sm font-medium text-gm-ink focus:border-gm-forest focus:outline-none"
           >
             <option value="newest">Terbaru</option>
             <option value="price_asc">Harga: Terendah</option>
             <option value="price_desc">Harga: Tertinggi</option>
-            <option value="name_asc">Nama: A–Z</option>
+            <option value="name_asc">Judul: A–Z</option>
           </select>
 
           <button
             type="button"
             onClick={() => setMobileFilterOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 lg:hidden cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-gm-border-strong bg-gm-surface px-3.5 py-2 text-sm font-semibold text-gm-ink lg:hidden cursor-pointer"
           >
-            <SlidersHorizontal className="h-4 w-4 text-emerald-700" />
+            <SlidersHorizontal className="h-4 w-4 text-gm-forest" />
             Filter
           </button>
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      {/* Pintasan Usia Anak di Mobile */}
+      <div className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:hidden">
+        <button
+          type="button"
+          onClick={() => updateParam({ age: '' })}
+          className={`shrink-0 rounded-sm border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+            !age
+              ? 'border-gm-forest bg-gm-forest text-white'
+              : 'border-gm-border bg-gm-surface text-gm-ink-muted'
+          }`}
+        >
+          Semua Usia
+        </button>
+        {AGE_RANGES.map((item) => (
+          <button
+            key={item.value}
+            type="button"
+            onClick={() => updateParam({ age: item.value })}
+            className={`shrink-0 rounded-sm border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+              age === item.value
+                ? 'border-gm-forest bg-gm-forest text-white'
+                : 'border-gm-border bg-gm-surface text-gm-ink-muted'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <aside className="hidden lg:col-span-3 lg:block">
-          <div className="sticky top-24 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-            <div className="mb-4 flex items-center gap-2 border-b border-stone-100 pb-3">
-              <Filter className="h-4 w-4 text-emerald-700" />
-              <h2 className="text-sm font-extrabold text-slate-900">Filter Katalog</h2>
+          <div className="sticky top-24 rounded-lg border border-gm-border bg-gm-paper p-5">
+            <div className="mb-4 flex items-center gap-2 border-b border-gm-border pb-3">
+              <Filter className="h-4 w-4 text-gm-forest" />
+              <h2 className="text-sm font-semibold text-gm-ink">Saring Koleksi</h2>
             </div>
             {filterContent}
           </div>
@@ -313,9 +342,13 @@ export default function CatalogPage() {
           )}
 
           {loading ? (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3">
               {Array.from({ length: 6 }).map((_, idx) => (
-                <div key={idx} className="h-80 animate-pulse rounded-2xl bg-stone-200" />
+                <div key={idx} className="space-y-3">
+                  <div className="aspect-[4/5] animate-pulse rounded-lg bg-gm-linen" />
+                  <div className="h-4 w-3/4 animate-pulse rounded-sm bg-gm-linen" />
+                  <div className="h-4 w-1/2 animate-pulse rounded-sm bg-gm-linen" />
+                </div>
               ))}
             </div>
           ) : products.length === 0 ? (
@@ -323,7 +356,7 @@ export default function CatalogPage() {
               title="Produk tidak ditemukan"
               description={
                 q
-                  ? `Tidak ada produk yang cocok dengan kata kunci "${q}" dan filter yang dipilih.`
+                  ? `Belum ada judul yang cocok dengan kata kunci "${q}" dan filter yang dipilih.`
                   : 'Tidak ada produk yang sesuai dengan kombinasi filter saat ini.'
               }
               action={
@@ -331,39 +364,39 @@ export default function CatalogPage() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 cursor-pointer"
+                    className="rounded-lg bg-gm-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-gm-forest-hover cursor-pointer"
                   >
-                    Tampilkan Semua Produk
+                    Tampilkan Semua Judul
                   </button>
                 ) : null
               }
             />
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3">
                 {products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
 
               {meta.totalPages > 1 && (
-                <div className="mt-8 flex items-center justify-center gap-3">
+                <div className="mt-10 flex items-center justify-center gap-3 border-t border-gm-border pt-6">
                   <button
                     type="button"
                     disabled={page <= 1}
                     onClick={() => updateParam({ page: page - 1 })}
-                    className="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                    className="rounded-lg border border-gm-border-strong bg-gm-surface px-4 py-2 text-sm font-semibold text-gm-ink hover:bg-gm-linen disabled:opacity-40 cursor-pointer"
                   >
                     Sebelumnya
                   </button>
-                  <span className="text-sm font-medium text-slate-600">
+                  <span className="tabular-nums text-sm font-medium text-gm-ink-muted">
                     Halaman {meta.page} dari {meta.totalPages}
                   </span>
                   <button
                     type="button"
                     disabled={page >= meta.totalPages}
                     onClick={() => updateParam({ page: page + 1 })}
-                    className="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                    className="rounded-lg border border-gm-border-strong bg-gm-surface px-4 py-2 text-sm font-semibold text-gm-ink hover:bg-gm-linen disabled:opacity-40 cursor-pointer"
                   >
                     Berikutnya
                   </button>
@@ -378,17 +411,17 @@ export default function CatalogPage() {
       {mobileFilterOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/50"
+            className="fixed inset-0 bg-gm-ink/50"
             onClick={() => setMobileFilterOpen(false)}
           />
-          <div className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto bg-white p-5 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
-              <h2 className="text-base font-extrabold text-slate-900">Filter Katalog</h2>
+          <div className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto bg-gm-paper p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-gm-border pb-3">
+              <h2 className="font-serif text-lg font-semibold text-gm-ink">Saring Koleksi</h2>
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(false)}
                 aria-label="Tutup filter"
-                className="rounded-lg p-1 text-slate-600 hover:bg-stone-100 cursor-pointer"
+                className="rounded-lg p-1 text-gm-ink-muted hover:bg-gm-linen cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
