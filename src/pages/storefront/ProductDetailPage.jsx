@@ -145,7 +145,7 @@ export default function ProductDetailPage() {
       </nav>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
           <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-lg border border-gm-border bg-gm-linen p-6 sm:p-8">
             {product.image_url ? (
               <img

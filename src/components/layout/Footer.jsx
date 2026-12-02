@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="mt-16 border-t border-gm-border bg-gm-linen text-gm-ink-muted">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gm-forest text-white">
                 <BookOpen className="h-4.5 w-4.5" />
@@ -15,22 +15,55 @@ export default function Footer() {
                 <span className="block font-serif text-lg font-semibold text-gm-ink">
                   Gerai Muslim
                 </span>
-                <span className="block text-[11px] font-medium text-gm-ink-subtle">
-                  Toko Buku Anak Islami · Beji, Depok
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-gm-ink-subtle">
+                  Toko Buku Anak Islami · Depok
                 </span>
               </div>
             </div>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-gm-ink-muted">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-gm-ink-muted">
               Menyediakan board book balita, buku akidah dan adab anak, komik remaja, buku parenting,
-              serta mainan edukasi dari 20+ penerbit resmi dengan pengiriman ke seluruh Indonesia.
+              serta mainan edukasi dari 20+ penerbit resmi sejak 2015.
             </p>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
-              Jelajahi Rak
+              Rak Usia
             </h3>
-            <ul className="mt-3.5 space-y-2.5 text-sm">
+            <ul className="mt-3.5 space-y-2 text-sm">
+              <li>
+                <Link to="/catalog?age=0-3%20Tahun" className="text-gm-ink hover:text-gm-forest transition">
+                  0–3 Tahun
+                </Link>
+              </li>
+              <li>
+                <Link to="/catalog?age=4-6%20Tahun" className="text-gm-ink hover:text-gm-forest transition">
+                  4–6 Tahun
+                </Link>
+              </li>
+              <li>
+                <Link to="/catalog?age=7-12%20Tahun" className="text-gm-ink hover:text-gm-forest transition">
+                  7–12 Tahun
+                </Link>
+              </li>
+              <li>
+                <Link to="/catalog?age=13%2B%20Tahun" className="text-gm-ink hover:text-gm-forest transition">
+                  13+ Tahun
+                </Link>
+              </li>
+              <li>
+                <Link to="/catalog?age=Parenting%20%26%20Umum" className="text-gm-ink hover:text-gm-forest transition">
+                  Parenting
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
+              Jelajahi
+            </h3>
+            <ul className="mt-3.5 space-y-2 text-sm">
               <li>
                 <Link to="/catalog" className="text-gm-ink hover:text-gm-forest transition">
                   Semua Katalog
@@ -43,12 +76,17 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/catalog?status=sale" className="text-gm-ink hover:text-gm-forest transition">
-                  Buku Diskon &amp; Promo
+                  Buku Promo
                 </Link>
               </li>
               <li>
                 <Link to="/track-order" className="text-gm-ink hover:text-gm-forest transition">
-                  Lacak Pesanan &amp; Resi
+                  Lacak Pesanan
+                </Link>
+              </li>
+              <li>
+                <Link to="/account" className="text-gm-ink hover:text-gm-forest transition">
+                  Akun Saya
                 </Link>
               </li>
             </ul>

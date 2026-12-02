@@ -114,6 +114,44 @@ export default function CatalogPage() {
 
   const hasActiveFilter = Boolean(q || category || age || publisher || status || minPrice || maxPrice);
 
+  const activeCategoryName = categories.find((c) => c.slug === category)?.name || category;
+
+  let pageTitle = 'Katalog Buku & Edukasi';
+  if (age) {
+    pageTitle = `Rak Usia ${age}`;
+  } else if (status === 'preorder') {
+    pageTitle = 'Program Pre-Order';
+  } else if (status === 'sale') {
+    pageTitle = 'Buku Diskon & Promo';
+  } else if (publisher) {
+    pageTitle = `Terbitan ${publisher}`;
+  } else if (category) {
+    pageTitle = activeCategoryName;
+  } else if (q) {
+    pageTitle = `Hasil Pencarian "${q}"`;
+  }
+
+  const activeChips = [
+    q ? { key: 'q', label: `Cari: "${q}"`, clear: () => { setSearchInput(''); updateParam({ q: '' }); } } : null,
+    age ? { key: 'age', label: `Usia: ${age}`, clear: () => updateParam({ age: '' }) } : null,
+    category ? { key: 'category', label: `Kategori: ${activeCategoryName}`, clear: () => updateParam({ category: '' }) } : null,
+    publisher ? { key: 'publisher', label: `Penerbit: ${publisher}`, clear: () => updateParam({ publisher: '' }) } : null,
+    status
+      ? {
+          key: 'status',
+          label: `Status: ${status === 'preorder' ? 'Pre-Order' : status === 'sale' ? 'Promo' : 'Ready Stock'}`,
+          clear: () => updateParam({ status: '' }),
+        }
+      : null,
+    minPrice || maxPrice
+      ? {
+          key: 'price',
+          label: `Harga: ${minPrice || '0'} – ${maxPrice || '∞'}`,
+          clear: () => { setMinInput(''); setMaxInput(''); updateParam({ minPrice: '', maxPrice: '' }); },
+        }
+      : null,
+  ].filter(Boolean);
+
   const filterContent = (
     <div className="space-y-5">
       <div>
@@ -243,7 +281,10 @@ export default function CatalogPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-4 border-b border-gm-border pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-semibold text-gm-ink sm:text-3xl">Katalog Buku &amp; Edukasi</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ink-subtle">
+            Koleksi Gerai Muslim
+          </p>
+          <h1 className="mt-1 font-serif text-2xl font-semibold text-gm-ink sm:text-3xl">{pageTitle}</h1>
           <p className="mt-1 text-sm text-gm-ink-muted">
             {loading
               ? 'Memuat daftar buku...'
@@ -325,7 +366,7 @@ export default function CatalogPage() {
 
       <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <aside className="hidden lg:col-span-3 lg:block">
-          <div className="sticky top-24 rounded-lg border border-gm-border bg-gm-paper p-5">
+          <div className="sticky top-32 rounded-lg border border-gm-border bg-gm-paper p-5">
             <div className="mb-4 flex items-center gap-2 border-b border-gm-border pb-3">
               <Filter className="h-4 w-4 text-gm-forest" />
               <h2 className="text-sm font-semibold text-gm-ink">Saring Koleksi</h2>
@@ -335,6 +376,30 @@ export default function CatalogPage() {
         </aside>
 
         <div className="lg:col-span-9">
+          {activeChips.length > 0 && (
+            <div className="mb-5 flex flex-wrap items-center gap-2 border-b border-gm-border pb-4">
+              <span className="text-xs font-medium text-gm-ink-subtle">Filter aktif:</span>
+              {activeChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  onClick={chip.clear}
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-gm-border-strong bg-gm-linen px-2.5 py-1 text-xs font-medium text-gm-ink transition hover:border-gm-terracotta hover:text-gm-terracotta cursor-pointer"
+                >
+                  <span>{chip.label}</span>
+                  <X className="h-3 w-3" />
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="ml-1 text-xs font-semibold text-gm-forest hover:underline cursor-pointer"
+              >
+                Hapus semua
+              </button>
+            </div>
+          )}
+
           {errorMsg && (
             <div className="mb-6">
               <AlertBanner type="error" title="Gagal memuat katalog" message={errorMsg} />
