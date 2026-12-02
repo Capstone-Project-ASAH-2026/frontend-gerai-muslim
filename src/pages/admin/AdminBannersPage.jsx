@@ -249,14 +249,17 @@ export default function AdminBannersPage() {
 
           <div>
             <label className="block text-xs font-bold text-slate-700">
-              Upload Gambar Banner (JPG/PNG/WebP, maks. 2 MB)
+              Upload Gambar Banner
             </label>
+            <p className="mt-0.5 text-[11px] text-slate-500">
+              Ukuran ideal: <strong>1600 &times; 500 px</strong> (rasio <strong>16:5</strong>), format JPG/PNG/WebP maks. 2 MB. Disarankan objek di kanan dan sisi kiri agak tenang agar teks judul mudah dibaca.
+            </p>
             <input
               ref={fileInputRef}
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-              className="mt-1 block w-full text-xs text-slate-600"
+              className="mt-1.5 block w-full text-xs text-slate-600"
             />
             <input
               type="text"
@@ -266,11 +269,11 @@ export default function AdminBannersPage() {
               className="mt-2 w-full rounded-xl border border-stone-300 px-3 py-2 text-xs"
             />
             {activePreviewUrl && (
-              <div className="mt-2.5 overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+              <div className="mt-2.5 aspect-[16/5] overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
                 <img
                   src={activePreviewUrl}
                   alt="Pratinjau gambar banner"
-                  className="h-28 w-full object-cover"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
             )}
@@ -319,12 +322,12 @@ export default function AdminBannersPage() {
                 key={banner.id}
                 className="flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center"
               >
-                <div className="h-22 w-full shrink-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-100 sm:w-36">
+                <div className="aspect-[16/5] w-full shrink-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-100 sm:w-44">
                   {banner.image_url ? (
                     <img
                       src={banner.image_url}
                       alt={banner.title}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-center"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-slate-400">
