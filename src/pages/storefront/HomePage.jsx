@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Users } from 'lucide-react';
 import AlertBanner from '../../components/common/AlertBanner.jsx';
+import PromoBannerCarousel from '../../components/storefront/PromoBannerCarousel.jsx';
 import HeroSpotlight from '../../components/storefront/HeroSpotlight.jsx';
 import InteractiveAgeShelf from '../../components/storefront/InteractiveAgeShelf.jsx';
 import PreorderShelf from '../../components/storefront/PreorderShelf.jsx';
@@ -72,6 +73,9 @@ export default function HomePage() {
 
   return (
     <div className="bg-gm-paper text-gm-ink">
+      {/* Banner Promo Upload Admin */}
+      <PromoBannerCarousel banners={banners} loading={loading} />
+
       {/* Zona 1: Asymmetric Broadsheet Hero & Book Spotlight (65% / 35%) */}
       <HeroSpotlight
         banner={primaryBanner}
