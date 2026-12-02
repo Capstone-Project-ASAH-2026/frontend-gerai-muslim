@@ -80,7 +80,7 @@ export default function HeroSpotlight({
               <div className="grid h-full grid-cols-1 items-center gap-6 rounded-lg border border-gm-border bg-gm-linen p-6 sm:grid-cols-12 sm:p-8">
                 <Link
                   to={`/product/${featuredBook.slug}`}
-                  className="group relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-sm bg-gm-paper/75 p-4 sm:col-span-5"
+                  className="group relative flex aspect-[3/4] max-h-[340px] w-full items-center justify-center overflow-hidden rounded-sm bg-gm-paper/75 p-4 sm:col-span-5"
                 >
                   {featuredBook.image_url ? (
                     <img
@@ -200,8 +200,8 @@ export default function HeroSpotlight({
           {/* Kolom Kanan (4/12 — 2 Modul Kurasi Vertikal: Pre-Order & Promo) */}
           <div className="flex flex-col gap-4 lg:col-span-4">
             {/* Slot 1: Program Pre-Order */}
-            <div className="flex flex-1 flex-col justify-between rounded-lg border border-gm-border bg-gm-ochre-soft/75 p-5">
-              <div className="flex items-center justify-between">
+            <div className="flex flex-1 flex-col gap-3.5 rounded-lg border border-gm-border bg-gm-ochre-soft/75 p-5">
+              <div className="flex items-center justify-between border-b border-gm-border pb-2.5">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-ochre">
                   <Clock className="h-3.5 w-3.5" />
                   Sedang Pre-Order
@@ -217,9 +217,9 @@ export default function HeroSpotlight({
               {preorderBook ? (
                 <Link
                   to={`/product/${preorderBook.slug}`}
-                  className="group mt-3 flex items-center gap-3.5"
+                  className="group flex flex-1 items-center gap-4"
                 >
-                  <div className="flex h-22 w-16 shrink-0 items-center justify-center rounded-sm border border-gm-border bg-gm-paper p-1.5">
+                  <div className="flex h-24 w-20 shrink-0 items-center justify-center rounded-sm border border-gm-border bg-gm-paper p-1.5">
                     {preorderBook.image_url ? (
                       <img
                         src={preorderBook.image_url}
@@ -243,7 +243,7 @@ export default function HeroSpotlight({
                   </div>
                 </Link>
               ) : (
-                <div className="mt-3">
+                <div className="flex-1">
                   <p className="font-serif text-base font-semibold text-gm-ink">
                     Judul Terbitan Baru Penerbit Mitra
                   </p>
@@ -255,8 +255,8 @@ export default function HeroSpotlight({
             </div>
 
             {/* Slot 2: Buku Diskon & Promo */}
-            <div className="flex flex-1 flex-col justify-between rounded-lg border border-gm-border bg-gm-surface p-5">
-              <div className="flex items-center justify-between">
+            <div className="flex flex-1 flex-col gap-3.5 rounded-lg border border-gm-border bg-gm-surface p-5">
+              <div className="flex items-center justify-between border-b border-gm-border pb-2.5">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-gm-terracotta">
                   <Tag className="h-3.5 w-3.5" />
                   Promo Pekan Ini
@@ -272,9 +272,9 @@ export default function HeroSpotlight({
               {promoBook ? (
                 <Link
                   to={`/product/${promoBook.slug}`}
-                  className="group mt-3 flex items-center gap-3.5"
+                  className="group flex flex-1 items-center gap-4"
                 >
-                  <div className="flex h-22 w-16 shrink-0 items-center justify-center rounded-sm border border-gm-border bg-gm-linen p-1.5">
+                  <div className="flex h-24 w-20 shrink-0 items-center justify-center rounded-sm border border-gm-border bg-gm-linen p-1.5">
                     {promoBook.image_url ? (
                       <img
                         src={promoBook.image_url}
@@ -312,7 +312,7 @@ export default function HeroSpotlight({
                   </div>
                 </Link>
               ) : (
-                <div className="mt-3">
+                <div className="flex-1">
                   <p className="font-serif text-base font-semibold text-gm-ink">
                     Potongan Harga &amp; Paket Hemat
                   </p>
