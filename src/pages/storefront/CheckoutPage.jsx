@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle2, CreditCard, Lock, ShoppingBag } from 'lucide-react';
+import { CheckCircle2, CreditCard, Lock, ShoppingBag, User } from 'lucide-react';
 import AlertBanner from '../../components/common/AlertBanner.jsx';
 import EmptyState from '../../components/common/EmptyState.jsx';
 import { useCart } from '../../context/CartContext.jsx';
+import { useCustomerAuth } from '../../context/CustomerAuthContext.jsx';
 import { createOrder } from '../../services/api.js';
 import { formatRupiah, isValidIndonesianPhone } from '../../utils/formatters.js';
 
 export default function CheckoutPage() {
   const navigate = useNavigate();
   const { items, subtotalAmount, totalItems, clearCart, showToast } = useCart();
+  const { customer, isAuthenticated } = useCustomerAuth();
 
   const [form, setForm] = useState({
     customer_name: '',
@@ -27,6 +29,19 @@ export default function CheckoutPage() {
   useEffect(() => {
     document.title = 'Checkout — Gerai Muslim';
   }, []);
+
+  useEffect(() => {
+    if (!customer) return;
+    setForm((prev) => ({
+      ...prev,
+      customer_name: prev.customer_name || customer.name || '',
+      customer_phone: prev.customer_phone || customer.phone || '',
+      customer_email: prev.customer_email || customer.email || '',
+      city: prev.city || customer.default_city || '',
+      postal_code: prev.postal_code || customer.default_postal_code || '',
+      shipping_address: prev.shipping_address || customer.default_address || '',
+    }));
+  }, [customer]);
 
   if (items.length === 0) {
     return (
@@ -125,6 +140,30 @@ export default function CheckoutPage() {
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-2xl border border-stone-200 bg-white p-6 shadow-xs lg:col-span-7">
           <h2 className="text-base font-extrabold text-slate-900">Informasi Penerima</h2>
+
+          {isAuthenticated ? (
+            <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-900">
+              <User className="h-4 w-4 shrink-0 text-emerald-700" />
+              <span>
+                Masuk sebagai <strong>{customer?.name}</strong> ({customer?.email}). Pesanan ini akan
+                tersimpan otomatis di halaman <strong>Akun Saya</strong>.
+              </span>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-xs text-slate-700">
+              <span className="flex items-center gap-2">
+                <User className="h-4 w-4 shrink-0 text-emerald-700" />
+                Ingin riwayat pesanan tersimpan otomatis di akun Anda?
+              </span>
+              <Link
+                to="/login"
+                state={{ from: '/checkout' }}
+                className="font-bold text-emerald-700 hover:text-emerald-800 hover:underline"
+              >
+                Masuk / Daftar
+              </Link>
+            </div>
+          )}
 
           {submitError && <AlertBanner type="error" message={submitError} />}
 

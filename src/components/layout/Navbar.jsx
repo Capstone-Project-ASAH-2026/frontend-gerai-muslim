@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { BookOpen, Menu, Search, ShieldCheck, ShoppingBag, X } from 'lucide-react';
+import { BookOpen, LogIn, LogOut, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
+import { useCustomerAuth } from '../../context/CustomerAuthContext.jsx';
 
 const NAV_LINKS = [
   { to: '/', label: 'Beranda', end: true },
@@ -13,15 +14,24 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const { totalItems } = useCart();
+  const { customer, isAuthenticated, logout } = useCustomerAuth();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const firstName = customer?.name ? customer.name.trim().split(/\s+/)[0] : 'Akun';
 
   const handleSearch = (event) => {
     event.preventDefault();
     const q = searchTerm.trim();
     setMobileOpen(false);
     navigate(q ? `/catalog?q=${encodeURIComponent(q)}` : '/catalog');
+  };
+
+  const handleLogout = () => {
+    logout();
+    setMobileOpen(false);
+    navigate('/');
   };
 
   return (
@@ -90,14 +100,24 @@ export default function Navbar() {
               )}
             </Link>
 
-            <Link
-              to="/admin/login"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-500 transition hover:bg-stone-100 hover:text-slate-900"
-              title="Dashboard Admin"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              Admin
-            </Link>
+            {isAuthenticated ? (
+              <Link
+                to="/account"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800"
+                title="Profil & Pesanan Saya"
+              >
+                <User className="h-4 w-4" />
+                <span className="max-w-24 truncate">{firstName}</span>
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800"
+              >
+                <LogIn className="h-4 w-4" />
+                Masuk
+              </Link>
+            )}
 
             <button
               type="button"
@@ -135,13 +155,45 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                to="/admin/login"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg bg-stone-100 px-3 py-2.5 text-sm font-medium text-slate-700"
-              >
-                Login Admin
-              </Link>
+
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    to="/account"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-2.5 text-sm font-semibold text-white"
+                  >
+                    <User className="h-4 w-4" />
+                    Akun ({firstName})
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-3 py-2.5 text-sm font-semibold text-rose-700 cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Keluar
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-2.5 text-sm font-semibold text-white"
+                  >
+                    <LogIn className="h-4 w-4" />
+                    Masuk
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg border border-emerald-700 px-3 py-2.5 text-sm font-semibold text-emerald-800 text-center"
+                  >
+                    Daftar Akun
+                  </Link>
+                </>
+              )}
             </nav>
           </div>
         )}

@@ -1,3 +1,5 @@
+import { getStoredCustomerToken } from './customerApi.js';
+
 /**
  * Helper HTTP untuk seluruh pemanggilan REST API Gerai Muslim.
  */
@@ -70,8 +72,10 @@ export async function fetchProductBySlug(slug) {
 }
 
 export async function createOrder(payload) {
+  const customerToken = getStoredCustomerToken();
   const res = await apiFetch('/api/orders', {
     method: 'POST',
+    headers: customerToken ? { Authorization: `Bearer ${customerToken}` } : undefined,
     body: JSON.stringify(payload),
   });
   return res.data;
