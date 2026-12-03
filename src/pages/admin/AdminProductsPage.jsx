@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import AlertBanner from '../../components/common/AlertBanner.jsx';
 import {
   createAdminProduct,
@@ -13,6 +13,23 @@ import { AGE_RANGES, formatRupiah } from '../../utils/formatters.js';
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
+const PAGE_SIZE_OPTIONS = [10, 20, 50];
+
+function getVisiblePageNumbers(current, total) {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, idx) => idx + 1);
+  }
+  const pages = new Set([1, total, current - 1, current, current + 1]);
+  const sorted = [...pages].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+  const result = [];
+  for (let i = 0; i < sorted.length; i += 1) {
+    if (i > 0 && sorted[i] - sorted[i - 1] > 1) {
+      result.push('...');
+    }
+    result.push(sorted[i]);
+  }
+  return result;
+}
 
 const INITIAL_FORM = {
   name: '',
@@ -38,6 +55,11 @@ export default function AdminProductsPage() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState('');
+  const [activeQuery, setActiveQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('');
+  const [stockFilter, setStockFilter] = useState('all');
+  const [pageSize, setPageSize] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -235,8 +257,66 @@ export default function AdminProductsPage() {
 
   const handleSearch = (event) => {
     event.preventDefault();
-    loadData(search.trim());
+    const trimmed = search.trim();
+    setActiveQuery(trimmed);
+    setCurrentPage(1);
+    loadData(trimmed);
   };
+
+  const handleResetFilters = () => {
+    setSearch('');
+    setActiveQuery('');
+    setCategoryFilter('');
+    setStockFilter('all');
+    setCurrentPage(1);
+    loadData('');
+  };
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((prod) => {
+      if (categoryFilter && String(prod.category_id || '') !== categoryFilter) {
+        return false;
+      }
+      if (stockFilter === 'low') {
+        return Number(prod.stock) <= 5;
+      }
+      if (stockFilter === 'out') {
+        return Number(prod.stock) <= 0;
+      }
+      if (stockFilter === 'preorder') {
+        return Boolean(prod.is_preorder);
+      }
+      return true;
+    });
+  }, [products, categoryFilter, stockFilter]);
+
+  const totalItems = filteredProducts.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * pageSize;
+  const paginatedProducts = filteredProducts.slice(startIdx, startIdx + pageSize);
+  const visiblePages = useMemo(
+    () => getVisiblePageNumbers(safePage, totalPages),
+    [safePage, totalPages]
+  );
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [categoryFilter, stockFilter, pageSize]);
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
+  const handlePageChange = (page) => {
+    if (page < 1 || page > totalPages || page === safePage) return;
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const hasActiveFilter = Boolean(activeQuery || categoryFilter || stockFilter !== 'all');
 
   return (
     <div className="space-y-6">
@@ -266,24 +346,76 @@ export default function AdminProductsPage() {
       {pageError && <AlertBanner type="error" message={pageError} />}
       {successMsg && <AlertBanner type="success" message={successMsg} />}
 
-      <form onSubmit={handleSearch} className="flex max-w-md gap-2">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari nama produk, SKU, atau penerbit..."
-            className="w-full rounded-xl border border-stone-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-emerald-600 focus:outline-none"
-          />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <form onSubmit={handleSearch} className="flex min-w-[260px] flex-1 max-w-md gap-2">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Cari nama produk, SKU, atau penerbit..."
+              className="w-full rounded-xl border border-gm-border-strong bg-white py-2 pl-9 pr-3 text-sm focus:border-gm-forest focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 cursor-pointer"
+          >
+            Cari
+          </button>
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="rounded-xl border border-gm-border-strong bg-white px-3 py-2 text-xs font-semibold text-gm-ink hover:bg-gm-linen cursor-pointer"
+            >
+              Reset
+            </button>
+          )}
+        </form>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            aria-label="Filter kategori produk"
+            className="rounded-xl border border-gm-border-strong bg-white px-3 py-2 text-xs font-semibold text-gm-ink focus:border-gm-forest focus:outline-none"
+          >
+            <option value="">Semua Kategori</option>
+            {categories.map((cat) => (
+              <option key={cat.id} value={String(cat.id)}>
+                {cat.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={stockFilter}
+            onChange={(e) => setStockFilter(e.target.value)}
+            aria-label="Filter stok atau status produk"
+            className="rounded-xl border border-gm-border-strong bg-white px-3 py-2 text-xs font-semibold text-gm-ink focus:border-gm-forest focus:outline-none"
+          >
+            <option value="all">Semua Status</option>
+            <option value="low">Stok Menipis (&le; 5)</option>
+            <option value="out">Stok Habis (0)</option>
+            <option value="preorder">Pre-Order</option>
+          </select>
+
+          <select
+            value={pageSize}
+            onChange={(e) => setPageSize(Number(e.target.value))}
+            aria-label="Jumlah baris per halaman"
+            className="rounded-xl border border-gm-border-strong bg-white px-3 py-2 text-xs font-semibold text-gm-ink focus:border-gm-forest focus:outline-none"
+          >
+            {PAGE_SIZE_OPTIONS.map((size) => (
+              <option key={size} value={size}>
+                {size} per halaman
+              </option>
+            ))}
+          </select>
         </div>
-        <button
-          type="submit"
-          className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 cursor-pointer"
-        >
-          Cari
-        </button>
-      </form>
+      </div>
 
       <div className="overflow-hidden rounded-2xl border border-gm-border bg-white shadow-xs">
         <div className="overflow-x-auto">
@@ -304,14 +436,14 @@ export default function AdminProductsPage() {
                     Memuat data produk...
                   </td>
                 </tr>
-              ) : products.length === 0 ? (
+              ) : paginatedProducts.length === 0 ? (
                 <tr>
                   <td colSpan="5" className="px-4 py-8 text-center text-slate-500">
-                    Belum ada produk ditemukan.
+                    Belum ada produk sesuai filter.
                   </td>
                 </tr>
               ) : (
-                products.map((prod) => (
+                paginatedProducts.map((prod) => (
                   <tr key={prod.id} className="hover:bg-stone-50/70">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
@@ -388,6 +520,59 @@ export default function AdminProductsPage() {
             </tbody>
           </table>
         </div>
+
+        {!loading && totalItems > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gm-border bg-gm-paper/60 px-4 py-3 text-xs">
+            <p className="text-gm-ink-muted tabular-nums">
+              Menampilkan <strong className="text-gm-ink">{startIdx + 1}</strong>&ndash;
+              <strong className="text-gm-ink">{Math.min(startIdx + pageSize, totalItems)}</strong> dari{' '}
+              <strong className="text-gm-ink">{totalItems}</strong> produk
+            </p>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => handlePageChange(safePage - 1)}
+                className="inline-flex items-center gap-1 rounded-lg border border-gm-border-strong bg-white px-2.5 py-1.5 font-semibold text-gm-ink transition hover:bg-gm-linen disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                Sebelumnya
+              </button>
+
+              {visiblePages.map((page, idx) =>
+                page === '...' ? (
+                  <span key={`ellipsis-${idx}`} className="px-1.5 text-gm-ink-subtle">
+                    &hellip;
+                  </span>
+                ) : (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => handlePageChange(page)}
+                    className={`min-w-8 rounded-lg border px-2.5 py-1.5 font-bold tabular-nums transition cursor-pointer ${
+                      page === safePage
+                        ? 'border-gm-forest bg-gm-forest text-white'
+                        : 'border-gm-border-strong bg-white text-gm-ink hover:bg-gm-linen'
+                    }`}
+                  >
+                    {page}
+                  </button>
+                )
+              )}
+
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => handlePageChange(safePage + 1)}
+                className="inline-flex items-center gap-1 rounded-lg border border-gm-border-strong bg-white px-2.5 py-1.5 font-semibold text-gm-ink transition hover:bg-gm-linen disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
+              >
+                Berikutnya
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Modal Tambah/Edit Produk */}
