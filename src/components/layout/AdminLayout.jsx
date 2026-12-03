@@ -197,12 +197,14 @@ export default function AdminLayout() {
 
   return (
     <div className="flex min-h-screen bg-gm-paper text-gm-ink">
-      <aside className="hidden w-68 shrink-0 lg:block">{navContent}</aside>
+      <aside className="hidden w-68 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
+        {navContent}
+      </aside>
 
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-slate-950/45" onClick={() => setSidebarOpen(false)} />
-          <div className="relative z-10 w-68">{navContent}</div>
+          <div className="relative z-10 h-full w-68">{navContent}</div>
         </div>
       )}
 
