@@ -390,8 +390,13 @@ export default function AdminOrdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Manajemen Pesanan &amp; Nomor Resi</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gm-forest">
+          Pemenuhan Pesanan
+        </p>
+        <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-gm-ink sm:text-3xl">
+          Manajemen Pesanan &amp; Nomor Resi
+        </h1>
+        <p className="mt-1 text-sm text-gm-ink-muted">
           Pantau antrean pesanan masuk, klik aksi cepat untuk memproses atau mengirim paket, dan kelola nomor resi.
         </p>
       </div>
@@ -415,10 +420,10 @@ export default function AdminOrdersPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
                 isActive
-                  ? 'border-emerald-700 bg-emerald-700 text-white shadow-xs'
+                  ? 'border-gm-forest bg-gm-forest text-white shadow-xs'
                   : needsAttention
                   ? 'border-emerald-300 bg-emerald-50/70 text-emerald-900 hover:bg-emerald-100/80'
-                  : 'border-stone-200 bg-white text-slate-700 hover:bg-stone-50'
+                  : 'border-gm-border bg-white text-gm-ink-muted hover:bg-gm-linen hover:text-gm-ink'
               }`}
             >
               <span>{tab.label}</span>
@@ -470,7 +475,7 @@ export default function AdminOrdersPage() {
       </div>
 
       {/* Tabel Pesanan */}
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+      <div className="overflow-hidden rounded-2xl border border-gm-border bg-white shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-stone-50 text-slate-600">

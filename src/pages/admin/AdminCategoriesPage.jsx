@@ -103,8 +103,13 @@ export default function AdminCategoriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Manajemen Kategori</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gm-forest">
+          Taksonomi Katalog
+        </p>
+        <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-gm-ink sm:text-3xl">
+          Manajemen Kategori
+        </h1>
+        <p className="mt-1 text-sm text-gm-ink-muted">
           Kelola kategori utama toko agar katalog tetap terstruktur, bersih, dan bebas duplikasi.
         </p>
       </div>
@@ -115,7 +120,7 @@ export default function AdminCategoriesPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs lg:col-span-4 h-fit"
+          className="space-y-4 rounded-2xl border border-gm-border bg-white p-5 shadow-xs lg:col-span-4 h-fit"
         >
           <h2 className="text-base font-extrabold text-slate-900">
             {editingId ? 'Ubah Kategori' : 'Tambah Kategori Baru'}
@@ -174,7 +179,7 @@ export default function AdminCategoriesPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 cursor-pointer"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gm-forest px-4 py-2.5 text-xs font-bold text-white transition hover:bg-gm-forest-hover cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               {saving ? 'Menyimpan...' : editingId ? 'Perbarui' : 'Simpan'}
@@ -191,7 +196,7 @@ export default function AdminCategoriesPage() {
           </div>
         </form>
 
-        <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs lg:col-span-8">
+        <div className="overflow-hidden rounded-2xl border border-gm-border bg-white shadow-xs lg:col-span-8">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-stone-50 text-slate-600">

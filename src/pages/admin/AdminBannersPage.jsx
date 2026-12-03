@@ -187,8 +187,13 @@ export default function AdminBannersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Manajemen Banner Promo</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gm-forest">
+          Etalase Beranda
+        </p>
+        <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-gm-ink sm:text-3xl">
+          Manajemen Banner Promo
+        </h1>
+        <p className="mt-1 text-sm text-gm-ink-muted">
           Banner aktif beserta fotonya akan tampil di <strong>Slider Banner Promo</strong> paling atas halaman Beranda toko sesuai urutan <strong>#1, #2, #3</strong>. Gunakan tombol panah <strong>&uarr; / &darr;</strong> untuk mengatur posisi tanpa bentrok.
         </p>
       </div>
@@ -199,7 +204,7 @@ export default function AdminBannersPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleSubmit}
-          className="h-fit space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs lg:col-span-5"
+          className="h-fit space-y-4 rounded-2xl border border-gm-border bg-white p-5 shadow-xs lg:col-span-5"
         >
           <h2 className="text-base font-extrabold text-slate-900">
             {editingId ? 'Ubah Banner Promo' : 'Tambah Banner Promo'}

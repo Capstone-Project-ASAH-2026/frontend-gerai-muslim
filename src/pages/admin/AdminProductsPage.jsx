@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import AlertBanner from '../../components/common/AlertBanner.jsx';
 import {
@@ -33,6 +34,7 @@ const INITIAL_FORM = {
 };
 
 export default function AdminProductsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState('');
@@ -70,7 +72,7 @@ export default function AdminProductsPage() {
     loadData('');
   }, [loadData]);
 
-  const openCreateModal = () => {
+  const openCreateModal = useCallback(() => {
     setEditingId(null);
     setForm({
       ...INITIAL_FORM,
@@ -80,7 +82,20 @@ export default function AdminProductsPage() {
     setFieldErrors({});
     setFormError('');
     setModalOpen(true);
-  };
+  }, [categories]);
+
+  useEffect(() => {
+    if (searchParams.get('action') === 'create') {
+      openCreateModal();
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams, openCreateModal]);
+
+  useEffect(() => {
+    if (modalOpen && !editingId && !form.category_id && categories[0]?.id) {
+      setForm((prev) => ({ ...prev, category_id: String(categories[0].id) }));
+    }
+  }, [modalOpen, editingId, form.category_id, categories]);
 
   const openEditModal = (prod) => {
     setEditingId(prod.id);
@@ -227,8 +242,13 @@ export default function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Manajemen Produk &amp; Stok</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gm-forest">
+            Katalog &amp; Inventaris
+          </p>
+          <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-gm-ink sm:text-3xl">
+            Manajemen Produk &amp; Stok
+          </h1>
+          <p className="mt-1 text-sm text-gm-ink-muted">
             Tambah, ubah, atur stok, label Pre-Order, dan foto produk yang langsung tayang di website.
           </p>
         </div>
@@ -236,7 +256,7 @@ export default function AdminProductsPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-gm-forest px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-gm-forest-hover cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           Tambah Produk
@@ -265,7 +285,7 @@ export default function AdminProductsPage() {
         </button>
       </form>
 
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+      <div className="overflow-hidden rounded-2xl border border-gm-border bg-white shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-stone-50 text-slate-600">

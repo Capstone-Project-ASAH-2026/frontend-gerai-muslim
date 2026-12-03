@@ -179,6 +179,37 @@ export async function updateAdminOrderStatus(id, payload) {
   return res.data;
 }
 
+function resolveFilenameFromHeader(response, fallbackFilename) {
+  const disposition = response.headers.get('content-disposition') || '';
+  const match = disposition.match(/filename="?([^"]+)"?/i);
+  return match && match[1] ? match[1] : fallbackFilename;
+}
+
+async function triggerBlobDownload(response, fallbackFilename) {
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = resolveFilenameFromHeader(response, fallbackFilename);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+export async function downloadOrdersAnalyticsExcel() {
+  const token = getStoredAdminToken();
+  const response = await fetch('/api/admin/analytics/orders-export?format=xlsx', {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+
+  if (!response.ok) {
+    throw new Error(`Gagal mengekspor laporan Excel (HTTP ${response.status})`);
+  }
+
+  await triggerBlobDownload(response, 'gerai-muslim-laporan-pesanan.xlsx');
+}
+
 export async function downloadOrdersAnalyticsCsv() {
   const token = getStoredAdminToken();
   const response = await fetch('/api/admin/analytics/orders-export?format=csv', {
@@ -189,13 +220,5 @@ export async function downloadOrdersAnalyticsCsv() {
     throw new Error(`Gagal mengekspor CSV analitik (HTTP ${response.status})`);
   }
 
-  const blob = await response.blob();
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'gerai-muslim-website-orders.csv';
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  await triggerBlobDownload(response, 'gerai-muslim-website-orders.csv');
 }
