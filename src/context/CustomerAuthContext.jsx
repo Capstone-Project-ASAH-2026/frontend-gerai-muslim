@@ -5,6 +5,7 @@ import {
   getStoredCustomerToken,
   loginCustomer as loginCustomerApi,
   registerCustomer as registerCustomerApi,
+  requestCustomerAccountDeletion as requestDeletionApi,
   setStoredCustomerToken,
   updateCustomerProfile as updateCustomerProfileApi,
 } from '../services/customerApi.js';
@@ -15,6 +16,7 @@ export function CustomerAuthProvider({ children }) {
   const [token, setToken] = useState(getStoredCustomerToken);
   const [customer, setCustomer] = useState(null);
   const [checking, setChecking] = useState(Boolean(getStoredCustomerToken()));
+  const [authNotice, setAuthNotice] = useState('');
 
   useEffect(() => {
     if (!token) {
@@ -59,6 +61,11 @@ export function CustomerAuthProvider({ children }) {
     setStoredCustomerToken(data.token);
     setToken(data.token);
     setCustomer(data.user);
+    if (data.deletion_cancelled) {
+      setAuthNotice(
+        'Selamat datang kembali! Pengajuan penghapusan akun Anda telah dibatalkan otomatis dan akun Anda kini aktif kembali.'
+      );
+    }
     return data.user;
   }, []);
 
@@ -67,6 +74,11 @@ export function CustomerAuthProvider({ children }) {
     setStoredCustomerToken(data.token);
     setToken(data.token);
     setCustomer(data.user);
+    if (data.deletion_cancelled) {
+      setAuthNotice(
+        'Selamat datang kembali! Pengajuan penghapusan akun Anda telah dibatalkan otomatis dan akun Anda kini aktif kembali.'
+      );
+    }
     return data;
   }, []);
 
@@ -75,6 +87,11 @@ export function CustomerAuthProvider({ children }) {
     setStoredCustomerToken(data.token);
     setToken(data.token);
     setCustomer(data.user);
+    if (data.deletion_cancelled) {
+      setAuthNotice(
+        'Selamat datang kembali! Pengajuan penghapusan akun Anda telah dibatalkan otomatis dan akun Anda kini aktif kembali.'
+      );
+    }
     return data;
   }, []);
 
@@ -84,10 +101,27 @@ export function CustomerAuthProvider({ children }) {
     return updated;
   }, []);
 
+  const requestAccountDeletion = useCallback(async ({ password, confirmationText }) => {
+    const data = await requestDeletionApi({
+      password,
+      confirmation_text: confirmationText,
+    });
+    setStoredCustomerToken('');
+    setToken('');
+    setCustomer(null);
+    setAuthNotice('');
+    return data;
+  }, []);
+
+  const clearAuthNotice = useCallback(() => {
+    setAuthNotice('');
+  }, []);
+
   const logout = useCallback(() => {
     setStoredCustomerToken('');
     setToken('');
     setCustomer(null);
+    setAuthNotice('');
   }, []);
 
   const value = useMemo(
@@ -95,15 +129,31 @@ export function CustomerAuthProvider({ children }) {
       token,
       customer,
       checking,
+      authNotice,
       isAuthenticated: Boolean(token && customer),
       register,
       login,
       loginWithGoogle,
       registerWithGoogle,
       updateProfile,
+      requestAccountDeletion,
+      clearAuthNotice,
       logout,
     }),
-    [token, customer, checking, register, login, loginWithGoogle, registerWithGoogle, updateProfile, logout]
+    [
+      token,
+      customer,
+      checking,
+      authNotice,
+      register,
+      login,
+      loginWithGoogle,
+      registerWithGoogle,
+      updateProfile,
+      requestAccountDeletion,
+      clearAuthNotice,
+      logout,
+    ]
   );
 
   return <CustomerAuthContext.Provider value={value}>{children}</CustomerAuthContext.Provider>;

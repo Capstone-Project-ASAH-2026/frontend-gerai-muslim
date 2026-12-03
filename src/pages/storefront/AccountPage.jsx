@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  AlertTriangle,
   ArrowRight,
   LogOut,
   Package,
   Save,
   ShoppingBag,
+  Trash2,
   Truck,
   User,
+  X,
 } from 'lucide-react';
 import AlertBanner from '../../components/common/AlertBanner.jsx';
 import EmptyState from '../../components/common/EmptyState.jsx';
@@ -28,13 +31,28 @@ const STATUS_BADGE = {
 
 export default function AccountPage() {
   const navigate = useNavigate();
-  const { customer, checking, isAuthenticated, updateProfile, logout } = useCustomerAuth();
+  const {
+    customer,
+    checking,
+    authNotice,
+    isAuthenticated,
+    updateProfile,
+    requestAccountDeletion,
+    clearAuthNotice,
+    logout,
+  } = useCustomerAuth();
 
   const [activeTab, setActiveTab] = useState('orders');
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [orders, setOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(true);
   const [ordersError, setOrdersError] = useState('');
+
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleteError, setDeleteError] = useState('');
+  const [deletingAccount, setDeletingAccount] = useState(false);
 
   const [profileForm, setProfileForm] = useState({
     name: '',
@@ -129,6 +147,55 @@ export default function AccountPage() {
     navigate('/', { replace: true });
   };
 
+  const openDeleteModal = () => {
+    setDeletePassword('');
+    setDeleteConfirmText('');
+    setDeleteError('');
+    setDeleteModalOpen(true);
+  };
+
+  const handleConfirmAccountDeletion = async (event) => {
+    event.preventDefault();
+    setDeleteError('');
+
+    if (deleteConfirmText.trim().toUpperCase() !== 'HAPUS') {
+      setDeleteError('Ketik kata HAPUS pada kolom konfirmasi untuk melanjutkan.');
+      return;
+    }
+
+    if (customer?.auth_provider !== 'google' && !deletePassword) {
+      setDeleteError('Masukkan kata sandi Anda saat ini untuk verifikasi.');
+      return;
+    }
+
+    setDeletingAccount(true);
+    try {
+      const result = await requestAccountDeletion({
+        password: deletePassword,
+        confirmationText: deleteConfirmText.trim(),
+      });
+      setDeleteModalOpen(false);
+      navigate('/login', {
+        replace: true,
+        state: {
+          deletionNotice:
+            'Pengajuan penghapusan akun berhasil dicatat. Akun Anda akan dihapus permanen setelah 30 hari apabila tidak ada login ulang.',
+          deletionScheduledAt: result?.deletion_scheduled_at || null,
+        },
+      });
+    } catch (err) {
+      setDeleteError(err.message || 'Gagal mengajukan penghapusan akun.');
+    } finally {
+      setDeletingAccount(false);
+    }
+  };
+
+  const estimatedDeletionDate = new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000));
+
   if (checking || !customer) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
@@ -170,6 +237,20 @@ export default function AccountPage() {
           Keluar
         </button>
       </div>
+
+      {authNotice && (
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border border-gm-forest/30 bg-gm-forest-soft px-4 py-3 text-xs font-medium text-gm-forest">
+          <span>{authNotice}</span>
+          <button
+            type="button"
+            onClick={clearAuthNotice}
+            aria-label="Tutup pemberitahuan"
+            className="rounded p-1 text-gm-forest hover:bg-gm-forest/10 cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       {(!customer.phone || !customer.default_address) && activeTab !== 'profile' && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gm-ochre/30 bg-gm-ochre-soft px-4 py-3 text-xs text-gm-ink">
@@ -298,109 +379,216 @@ export default function AccountPage() {
       )}
 
       {activeTab === 'profile' && (
-        <form
-          onSubmit={handleSaveProfile}
-          className="mt-6 space-y-5 rounded-lg border border-gm-border bg-gm-surface p-6"
-        >
-          <div>
-            <h2 className="font-serif text-lg font-semibold text-gm-ink">
-              Informasi Profil &amp; Alamat Default
-            </h2>
-            <p className="mt-0.5 text-xs text-gm-ink-muted">
-              Data ini akan otomatis mengisi formulir pengiriman saat Anda melakukan checkout.
-            </p>
-          </div>
-
-          {profileFeedback.message && (
-            <AlertBanner type={profileFeedback.type} message={profileFeedback.message} />
-          )}
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="acc-name" className="block text-xs font-semibold text-gm-ink">
-                Nama Lengkap <span className="text-gm-terracotta">*</span>
-              </label>
-              <input
-                id="acc-name"
-                type="text"
-                value={profileForm.name}
-                onChange={(e) => setProfileForm((prev) => ({ ...prev, name: e.target.value }))}
-                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="acc-phone" className="block text-xs font-semibold text-gm-ink">
-                Nomor HP / WhatsApp
-              </label>
-              <input
-                id="acc-phone"
-                type="tel"
-                value={profileForm.phone}
-                onChange={(e) => setProfileForm((prev) => ({ ...prev, phone: e.target.value }))}
-                placeholder="081234567890"
-                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="sm:col-span-2">
-              <label htmlFor="acc-city" className="block text-xs font-semibold text-gm-ink">
-                Kota / Kabupaten
-              </label>
-              <input
-                id="acc-city"
-                type="text"
-                value={profileForm.default_city}
-                onChange={(e) => setProfileForm((prev) => ({ ...prev, default_city: e.target.value }))}
-                placeholder="Contoh: Kota Depok, Jawa Barat"
-                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="acc-postal" className="block text-xs font-semibold text-gm-ink">
-                Kode Pos
-              </label>
-              <input
-                id="acc-postal"
-                type="text"
-                value={profileForm.default_postal_code}
-                onChange={(e) =>
-                  setProfileForm((prev) => ({ ...prev, default_postal_code: e.target.value }))
-                }
-                placeholder="16426"
-                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="acc-address" className="block text-xs font-semibold text-gm-ink">
-              Alamat Pengiriman Default
-            </label>
-            <textarea
-              id="acc-address"
-              rows="3"
-              value={profileForm.default_address}
-              onChange={(e) =>
-                setProfileForm((prev) => ({ ...prev, default_address: e.target.value }))
-              }
-              placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan..."
-              className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={savingProfile}
-            className="inline-flex items-center gap-2 rounded-lg bg-gm-forest px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gm-forest-hover disabled:opacity-60 cursor-pointer"
+        <div className="mt-6 space-y-6">
+          <form
+            onSubmit={handleSaveProfile}
+            className="space-y-5 rounded-lg border border-gm-border bg-gm-surface p-6"
           >
-            <Save className="h-4 w-4" />
-            {savingProfile ? 'Menyimpan...' : 'Simpan Perubahan'}
-          </button>
-        </form>
+            <div>
+              <h2 className="font-serif text-lg font-semibold text-gm-ink">
+                Informasi Profil &amp; Alamat Default
+              </h2>
+              <p className="mt-0.5 text-xs text-gm-ink-muted">
+                Data ini akan otomatis mengisi formulir pengiriman saat Anda melakukan checkout.
+              </p>
+            </div>
+
+            {profileFeedback.message && (
+              <AlertBanner type={profileFeedback.type} message={profileFeedback.message} />
+            )}
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="acc-name" className="block text-xs font-semibold text-gm-ink">
+                  Nama Lengkap <span className="text-gm-terracotta">*</span>
+                </label>
+                <input
+                  id="acc-name"
+                  type="text"
+                  value={profileForm.name}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, name: e.target.value }))}
+                  className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="acc-phone" className="block text-xs font-semibold text-gm-ink">
+                  Nomor HP / WhatsApp
+                </label>
+                <input
+                  id="acc-phone"
+                  type="tel"
+                  value={profileForm.phone}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, phone: e.target.value }))}
+                  placeholder="081234567890"
+                  className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="sm:col-span-2">
+                <label htmlFor="acc-city" className="block text-xs font-semibold text-gm-ink">
+                  Kota / Kabupaten
+                </label>
+                <input
+                  id="acc-city"
+                  type="text"
+                  value={profileForm.default_city}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, default_city: e.target.value }))}
+                  placeholder="Contoh: Kota Depok, Jawa Barat"
+                  className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="acc-postal" className="block text-xs font-semibold text-gm-ink">
+                  Kode Pos
+                </label>
+                <input
+                  id="acc-postal"
+                  type="text"
+                  value={profileForm.default_postal_code}
+                  onChange={(e) =>
+                    setProfileForm((prev) => ({ ...prev, default_postal_code: e.target.value }))
+                  }
+                  placeholder="16426"
+                  className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="acc-address" className="block text-xs font-semibold text-gm-ink">
+                Alamat Pengiriman Default
+              </label>
+              <textarea
+                id="acc-address"
+                rows="3"
+                value={profileForm.default_address}
+                onChange={(e) =>
+                  setProfileForm((prev) => ({ ...prev, default_address: e.target.value }))
+                }
+                placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan..."
+                className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2.5 text-sm text-gm-ink focus:border-gm-forest focus:bg-gm-surface focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={savingProfile}
+              className="inline-flex items-center gap-2 rounded-lg bg-gm-forest px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gm-forest-hover disabled:opacity-60 cursor-pointer"
+            >
+              <Save className="h-4 w-4" />
+              {savingProfile ? 'Menyimpan...' : 'Simpan Perubahan'}
+            </button>
+          </form>
+
+          {/* Kartu Hapus Akun (Masa Tunggu 30 Hari) */}
+          <section className="rounded-lg border border-gm-terracotta/30 bg-gm-terracotta-soft/40 p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="space-y-1">
+                <h2 className="flex items-center gap-2 font-serif text-base font-semibold text-gm-terracotta">
+                  <AlertTriangle className="h-4 w-4" />
+                  Hapus Akun
+                </h2>
+                <p className="text-xs leading-relaxed text-gm-ink-muted">
+                  Pengajuan hapus akun memiliki <strong>masa tunggu 30 hari</strong>. Jika Anda masuk (login) kembali sebelum 30 hari berakhir, penghapusan otomatis dibatalkan dan akun langsung pulih.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={openDeleteModal}
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-gm-terracotta/40 bg-white px-4 py-2 text-xs font-semibold text-gm-terracotta transition hover:bg-gm-terracotta hover:text-white cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Ajukan Hapus Akun
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* Modal Konfirmasi Pengajuan Hapus Akun 30 Hari */}
+      {deleteModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+          <div className="w-full max-w-md rounded-2xl border border-gm-border bg-gm-surface p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-3 border-b border-gm-border pb-3">
+              <div>
+                <h3 className="font-serif text-lg font-semibold text-gm-terracotta">
+                  Konfirmasi Hapus Akun
+                </h3>
+                <p className="mt-0.5 text-xs text-gm-ink-muted">
+                  Jadwal hapus permanen: <strong>{estimatedDeletionDate}</strong> (30 hari)
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDeleteModalOpen(false)}
+                className="rounded-lg p-1 text-gm-ink-subtle hover:bg-gm-linen cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleConfirmAccountDeletion} className="mt-4 space-y-4">
+              <div className="rounded-lg border border-gm-ochre/30 bg-gm-ochre-soft p-3 text-xs leading-relaxed text-gm-ink">
+                Selama <strong>30 hari</strong> ke depan akun Anda dinonaktifkan sementara. Cukup <strong>login kembali</strong> sebelum tanggal <strong>{estimatedDeletionDate}</strong> jika ingin membatalkan penghapusan.
+              </div>
+
+              {deleteError && <AlertBanner type="error" message={deleteError} />}
+
+              {customer.auth_provider !== 'google' && (
+                <div>
+                  <label htmlFor="del-password" className="block text-xs font-semibold text-gm-ink">
+                    Kata Sandi Saat Ini <span className="text-gm-terracotta">*</span>
+                  </label>
+                  <input
+                    id="del-password"
+                    type="password"
+                    value={deletePassword}
+                    onChange={(e) => setDeletePassword(e.target.value)}
+                    placeholder="Masukkan kata sandi Anda"
+                    className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2 text-sm text-gm-ink focus:border-gm-terracotta focus:bg-gm-surface focus:outline-none"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="del-confirm" className="block text-xs font-semibold text-gm-ink">
+                  Ketik <span className="font-mono text-gm-terracotta">HAPUS</span> untuk konfirmasi{' '}
+                  <span className="text-gm-terracotta">*</span>
+                </label>
+                <input
+                  id="del-confirm"
+                  type="text"
+                  value={deleteConfirmText}
+                  onChange={(e) => setDeleteConfirmText(e.target.value)}
+                  placeholder="HAPUS"
+                  className="mt-1.5 w-full rounded-lg border border-gm-border-strong bg-gm-paper px-3.5 py-2 text-sm text-gm-ink focus:border-gm-terracotta focus:bg-gm-surface focus:outline-none"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setDeleteModalOpen(false)}
+                  className="rounded-lg border border-gm-border-strong bg-white px-4 py-2 text-xs font-semibold text-gm-ink hover:bg-gm-linen cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={deletingAccount}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-gm-terracotta px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-60 cursor-pointer"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  {deletingAccount ? 'Memproses...' : 'Ya, Jadwalkan Hapus'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -99,6 +99,14 @@ export async function updateCustomerProfile(payload) {
   return res.data;
 }
 
+export async function requestCustomerAccountDeletion({ password, confirmation_text }) {
+  const res = await customerFetch('/api/auth/me/delete-request', {
+    method: 'POST',
+    body: JSON.stringify({ password, confirmation_text }),
+  });
+  return res.data;
+}
+
 export async function fetchCustomerOrders() {
   const res = await customerFetch('/api/auth/orders');
   return res.data || [];

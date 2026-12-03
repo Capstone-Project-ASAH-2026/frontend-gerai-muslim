@@ -18,6 +18,15 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const redirectTo = location.state?.from || '/account';
+  const deletionNotice = location.state?.deletionNotice || '';
+  const deletionScheduledAt = location.state?.deletionScheduledAt || null;
+  const formattedDeletionDate = deletionScheduledAt
+    ? new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date(deletionScheduledAt))
+    : '';
 
   useEffect(() => {
     document.title = 'Masuk Akun — Gerai Muslim';
@@ -91,6 +100,16 @@ export default function LoginPage() {
             Lihat riwayat pesanan Anda dan isi alamat pengiriman otomatis saat belanja berikutnya.
           </p>
         </div>
+
+        {deletionNotice && (
+          <div className="mb-5 rounded-lg border border-gm-ochre/40 bg-gm-ochre-soft p-4 text-xs leading-relaxed text-gm-ink">
+            <p className="font-semibold text-gm-ink">Pengajuan Hapus Akun Dijadwalkan</p>
+            <p className="mt-1 text-gm-ink-muted">
+              {deletionNotice}
+              {formattedDeletionDate ? ` Batas akhir pembatalan: ${formattedDeletionDate}.` : ''}
+            </p>
+          </div>
+        )}
 
         {error && (
           <div className="mb-4">
