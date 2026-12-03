@@ -1,18 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BookOpen, Eye, EyeOff, UserPlus } from 'lucide-react';
 import AlertBanner from '../../components/common/AlertBanner.jsx';
+import GoogleSignInButton from '../../components/auth/GoogleSignInButton.jsx';
 import { useCustomerAuth } from '../../context/CustomerAuthContext.jsx';
 import { isValidIndonesianPhone } from '../../utils/formatters.js';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isAuthenticated, register } = useCustomerAuth();
+  const { isAuthenticated, register, registerWithGoogle } = useCustomerAuth();
 
+  const googleNotice = location.state?.googleNotice || '';
   const [form, setForm] = useState({
-    name: '',
-    email: '',
+    name: location.state?.prefillName || '',
+    email: location.state?.prefillEmail || '',
     phone: '',
     password: '',
     confirmPassword: '',
@@ -59,6 +61,22 @@ export default function RegisterPage() {
     }
     return errors;
   };
+
+  const handleGoogleRegister = useCallback(
+    async (credential) => {
+      setSubmitError('');
+      setSubmitting(true);
+      try {
+        await registerWithGoogle(credential);
+        navigate(redirectTo, { replace: true });
+      } catch (err) {
+        setSubmitError(err.message || 'Gagal mendaftar menggunakan akun Google.');
+      } finally {
+        setSubmitting(false);
+      }
+    },
+    [registerWithGoogle, navigate, redirectTo]
+  );
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -108,11 +126,24 @@ export default function RegisterPage() {
           </p>
         </div>
 
+        {googleNotice && !submitError && (
+          <div className="mb-4 rounded-lg border border-gm-ochre/40 bg-gm-ochre-soft px-4 py-3 text-xs leading-relaxed text-gm-ink">
+            {googleNotice} Klik tombol <strong>Daftar dengan Google</strong> di bawah untuk membuat akun secara instan, atau lengkapi formulir email.
+          </div>
+        )}
+
         {submitError && (
           <div className="mb-4">
             <AlertBanner type="error" message={submitError} />
           </div>
         )}
+
+        <GoogleSignInButton
+          mode="register"
+          disabled={submitting}
+          onCredential={handleGoogleRegister}
+          onError={(msg) => setSubmitError(msg)}
+        />
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
+  authenticateCustomerWithGoogle,
   fetchCustomerProfile,
   getStoredCustomerToken,
   loginCustomer as loginCustomerApi,
@@ -61,6 +62,22 @@ export function CustomerAuthProvider({ children }) {
     return data.user;
   }, []);
 
+  const loginWithGoogle = useCallback(async (credential) => {
+    const data = await authenticateCustomerWithGoogle({ credential, mode: 'login' });
+    setStoredCustomerToken(data.token);
+    setToken(data.token);
+    setCustomer(data.user);
+    return data;
+  }, []);
+
+  const registerWithGoogle = useCallback(async (credential) => {
+    const data = await authenticateCustomerWithGoogle({ credential, mode: 'register' });
+    setStoredCustomerToken(data.token);
+    setToken(data.token);
+    setCustomer(data.user);
+    return data;
+  }, []);
+
   const updateProfile = useCallback(async (payload) => {
     const updated = await updateCustomerProfileApi(payload);
     setCustomer(updated);
@@ -81,10 +98,12 @@ export function CustomerAuthProvider({ children }) {
       isAuthenticated: Boolean(token && customer),
       register,
       login,
+      loginWithGoogle,
+      registerWithGoogle,
       updateProfile,
       logout,
     }),
-    [token, customer, checking, register, login, updateProfile, logout]
+    [token, customer, checking, register, login, loginWithGoogle, registerWithGoogle, updateProfile, logout]
   );
 
   return <CustomerAuthContext.Provider value={value}>{children}</CustomerAuthContext.Provider>;

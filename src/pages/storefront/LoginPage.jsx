@@ -1,18 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, Eye, EyeOff, LogIn } from 'lucide-react';
+import { ArrowRight, BookOpen, Eye, EyeOff, LogIn, UserPlus } from 'lucide-react';
 import AlertBanner from '../../components/common/AlertBanner.jsx';
+import GoogleSignInButton from '../../components/auth/GoogleSignInButton.jsx';
 import { useCustomerAuth } from '../../context/CustomerAuthContext.jsx';
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isAuthenticated, login } = useCustomerAuth();
+  const { isAuthenticated, login, loginWithGoogle } = useCustomerAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [unregisteredGoogle, setUnregisteredGoogle] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
   const redirectTo = location.state?.from || '/account';
@@ -27,9 +29,37 @@ export default function LoginPage() {
     }
   }, [isAuthenticated, navigate, redirectTo]);
 
+  const handleGoogleLogin = useCallback(
+    async (credential) => {
+      setError('');
+      setUnregisteredGoogle(null);
+      setSubmitting(true);
+      try {
+        await loginWithGoogle(credential);
+        navigate(redirectTo, { replace: true });
+      } catch (err) {
+        if (err.code === 'GOOGLE_ACCOUNT_NOT_REGISTERED') {
+          setUnregisteredGoogle({
+            message:
+              err.message ||
+              'Akun Google Anda belum terdaftar di Gerai Muslim. Silakan daftar terlebih dahulu.',
+            name: err.data?.name || '',
+            email: err.data?.email || '',
+          });
+        } else {
+          setError(err.message || 'Gagal masuk menggunakan akun Google.');
+        }
+      } finally {
+        setSubmitting(false);
+      }
+    },
+    [loginWithGoogle, navigate, redirectTo]
+  );
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
+    setUnregisteredGoogle(null);
 
     if (!email.trim() || !password) {
       setError('Email dan kata sandi wajib diisi.');
@@ -67,6 +97,36 @@ export default function LoginPage() {
             <AlertBanner type="error" message={error} />
           </div>
         )}
+
+        {unregisteredGoogle && (
+          <div className="mb-5 rounded-lg border border-gm-ochre/40 bg-gm-ochre-soft p-4 text-sm text-gm-ink">
+            <p className="font-semibold text-gm-ink">Akun Google Belum Terdaftar</p>
+            <p className="mt-1 text-xs leading-relaxed text-gm-ink-muted">
+              {unregisteredGoogle.message}
+            </p>
+            <Link
+              to="/register"
+              state={{
+                from: redirectTo,
+                googleNotice: unregisteredGoogle.message,
+                prefillName: unregisteredGoogle.name,
+                prefillEmail: unregisteredGoogle.email,
+              }}
+              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-gm-forest px-4 py-2 text-xs font-semibold text-white transition hover:bg-gm-forest-hover"
+            >
+              <UserPlus className="h-3.5 w-3.5" />
+              Daftar dengan Akun Google Ini
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        )}
+
+        <GoogleSignInButton
+          mode="login"
+          disabled={submitting}
+          onCredential={handleGoogleLogin}
+          onError={(msg) => setError(msg)}
+        />
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>

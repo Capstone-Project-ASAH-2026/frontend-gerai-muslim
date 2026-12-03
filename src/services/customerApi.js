@@ -48,11 +48,26 @@ async function customerFetch(path, options = {}) {
   if (!response.ok) {
     const err = new Error(body?.message || `Permintaan gagal dengan status HTTP ${response.status}`);
     err.status = response.status;
+    err.code = body?.code || '';
+    err.data = body?.data || null;
     err.errors = Array.isArray(body?.errors) ? body.errors : [];
     throw err;
   }
 
   return body;
+}
+
+export async function fetchCustomerAuthConfig() {
+  const res = await customerFetch('/api/auth/config');
+  return res.data || { google_enabled: false, google_client_id: null };
+}
+
+export async function authenticateCustomerWithGoogle({ credential, mode = 'login' }) {
+  const res = await customerFetch('/api/auth/google', {
+    method: 'POST',
+    body: JSON.stringify({ credential, mode }),
+  });
+  return res.data;
 }
 
 export async function registerCustomer({ name, email, phone, password }) {

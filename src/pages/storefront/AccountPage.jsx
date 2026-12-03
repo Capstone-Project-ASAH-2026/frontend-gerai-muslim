@@ -31,6 +31,7 @@ export default function AccountPage() {
   const { customer, checking, isAuthenticated, updateProfile, logout } = useCustomerAuth();
 
   const [activeTab, setActiveTab] = useState('orders');
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const [orders, setOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(true);
   const [ordersError, setOrdersError] = useState('');
@@ -140,9 +141,19 @@ export default function AccountPage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-4 rounded-lg border border-gm-border bg-gm-surface p-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <div className="flex h-13 w-13 items-center justify-center rounded-lg bg-gm-forest font-serif text-xl font-semibold text-white">
-            {customer.name.charAt(0).toUpperCase()}
-          </div>
+          {customer.avatar_url && !avatarFailed ? (
+            <img
+              src={customer.avatar_url}
+              alt={customer.name}
+              referrerPolicy="no-referrer"
+              onError={() => setAvatarFailed(true)}
+              className="h-13 w-13 rounded-lg border border-gm-border object-cover shrink-0"
+            />
+          ) : (
+            <div className="flex h-13 w-13 items-center justify-center rounded-lg bg-gm-forest font-serif text-xl font-semibold text-white shrink-0">
+              {customer.name.charAt(0).toUpperCase()}
+            </div>
+          )}
           <div>
             <h1 className="font-serif text-xl font-semibold text-gm-ink">{customer.name}</h1>
             <p className="text-sm text-gm-ink-muted">{customer.email}</p>
@@ -159,6 +170,21 @@ export default function AccountPage() {
           Keluar
         </button>
       </div>
+
+      {(!customer.phone || !customer.default_address) && activeTab !== 'profile' && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gm-ochre/30 bg-gm-ochre-soft px-4 py-3 text-xs text-gm-ink">
+          <p className="leading-relaxed">
+            Lengkapi <strong>Nomor HP</strong> dan <strong>Alamat Pengiriman Default</strong> agar formulir checkout terisi otomatis saat berbelanja.
+          </p>
+          <button
+            type="button"
+            onClick={() => setActiveTab('profile')}
+            className="shrink-0 rounded-lg bg-gm-forest px-3 py-1.5 font-semibold text-white transition hover:bg-gm-forest-hover cursor-pointer"
+          >
+            Lengkapi Profil
+          </button>
+        </div>
+      )}
 
       <div className="mt-6 flex gap-4 border-b border-gm-border">
         <button
